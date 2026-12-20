@@ -21,7 +21,8 @@ built with `-g` has `.loc` directives. Something has to read them.
 
 `CALL "SRCLINE" USING SMAP-REC` (`src/copy/SMAPREC.cpy`) with one line of
 output (`SMAP-TEXT`, 512 columns; longer lines are cut by the caller) and the
-compiler's format (`SMAP-FORMAT`). Blanks are spaces and tabs. A marker must
+compiler's format (`SMAP-FORMAT`). Blanks are spaces, tabs and any other
+character before a space in ASCII (control characters). A marker must
 start (after blanks) by column 500.
 
 `C`, GnuCOBOL's C (`cobc -C`):

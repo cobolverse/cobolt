@@ -5,6 +5,9 @@
        TESTSUITE "SRCLINE: compiler output line to COBOL source line"
        PROGRAM "../../src/lib/SRCLINE.cbl"
 
+      *> Tabs are in the golden tests (real gcobol output) and the
+      *> property tests; here LOW-VALUE stands for every control
+      *> character, which counts as a blank like a tab does.
        BEFORE-EACH
            MOVE SPACES TO SMAP-REC
            MOVE "C" TO SMAP-FORMAT
@@ -16,15 +19,15 @@
            EXPECT SMAP-MARKER TO BE TRUE
            EXPECT SMAP-LINE TO BE 12
 
-       TESTCASE "TC-SRC-002 C markers: column 1, tabs, six digits"
+       TESTCASE "TC-SRC-002 C markers: column 1, controls, 6 digits"
            MOVE "/* Line: 8 : Entry     HELLO : hello.cbl */"
                TO SMAP-TEXT
            PERFORM DISPATCH-FORMAT
            EXPECT SMAP-MARKER TO BE TRUE
            EXPECT SMAP-LINE TO BE 8
            MOVE SPACES TO SMAP-TEXT
-           MOVE WS-TAB TO SMAP-TEXT(1:1)
-           MOVE WS-TAB TO SMAP-TEXT(3:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(1:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(3:1)
            MOVE "/* Line: 999999" TO SMAP-TEXT(4:15)
            PERFORM DISPATCH-FORMAT
            EXPECT SMAP-MARKER TO BE TRUE
@@ -103,7 +106,7 @@
        TESTCASE "TC-SRC-005 an assembly .loc names its line"
            MOVE "ASM" TO SMAP-FORMAT
            MOVE " .loc 1 12 5" TO SMAP-TEXT
-           MOVE WS-TAB TO SMAP-TEXT(1:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(1:1)
            PERFORM DISPATCH-FORMAT
            EXPECT SMAP-MARKER TO BE TRUE
            EXPECT SMAP-LINE TO BE 12
@@ -112,9 +115,9 @@
            EXPECT SMAP-MARKER TO BE TRUE
            EXPECT SMAP-LINE TO BE 7
            MOVE ".loc 2 7 is_stmt 0" TO SMAP-TEXT
-           MOVE WS-TAB TO SMAP-TEXT(5:1)
-           MOVE WS-TAB TO SMAP-TEXT(7:1)
-           MOVE WS-TAB TO SMAP-TEXT(9:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(5:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(7:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(9:1)
            PERFORM DISPATCH-FORMAT
            EXPECT SMAP-MARKER TO BE TRUE
            EXPECT SMAP-LINE TO BE 7
@@ -136,7 +139,7 @@
            PERFORM DISPATCH-FORMAT
            EXPECT SMAP-END TO BE TRUE
            MOVE ".cfi_endproc # done" TO SMAP-TEXT
-           MOVE WS-TAB TO SMAP-TEXT(13:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(13:1)
            PERFORM DISPATCH-FORMAT
            EXPECT SMAP-END TO BE TRUE
 

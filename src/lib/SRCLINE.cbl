@@ -13,7 +13,6 @@
        01  WS-NUM                      PIC 9(7).
        01  WS-NDIG                     PIC 9(4).
        01  WS-DIGIT                    PIC 9.
-       01  WS-TAB                      PIC X VALUE X"09".
        01  WS-ENDED                    PIC X.
            88  ENDS-WELL                   VALUE "Y".
            88  ENDS-BADLY                  VALUE "N".
@@ -104,10 +103,12 @@
                SET SMAP-MARKER TO TRUE
            END-IF.
 
+      * A blank is a space, a tab or any other character before a space
+      * in ASCII (control characters). No hex literal for the tab: the
+      * whole toolchain (cobol2rust, for coverage) must read this.
        SKIP-BLANKS.
            PERFORM UNTIL WS-POS > 512
-                   OR (SMAP-TEXT(WS-POS:1) NOT = SPACE
-                       AND SMAP-TEXT(WS-POS:1) NOT = WS-TAB)
+                   OR SMAP-TEXT(WS-POS:1) > SPACE
                ADD 1 TO WS-POS
            END-PERFORM.
 
@@ -134,8 +135,7 @@
            IF WS-POS > 512
                SET ENDS-WELL TO TRUE
            ELSE
-               IF SMAP-TEXT(WS-POS:1) = SPACE
-                       OR SMAP-TEXT(WS-POS:1) = WS-TAB
+               IF SMAP-TEXT(WS-POS:1) NOT > SPACE
                    SET ENDS-WELL TO TRUE
                END-IF
            END-IF.
