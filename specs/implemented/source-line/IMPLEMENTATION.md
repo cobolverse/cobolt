@@ -6,7 +6,7 @@
 - **Tests:** unit cases in `tests/unit/SRCLINE.cut` (each named by its ID),
   properties in `tests/property/SRCPROP.cbl`, and real compiler output in
   `tests/golden/*_hello.in` through cobolt-map.
-- **Mutation score:** 100% (122 killed, 3 equivalent in
+- **Mutation score:** 100% (121 killed, 3 equivalent in
   `tests/mutation/equivalent.txt`, each with its reason). The first run left
   8 survivors: three untested boundaries (line 1, 7-digit numbers, column
   511), now tested, and a redundant `}` test, now one comparison.
