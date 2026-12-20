@@ -1,0 +1,53 @@
+diff --git a/src/lib/LUHNCHK.cbl b/src/lib/LUHNCHK.cbl
+index 5762661..ff9ec68 100644
+--- a/src/lib/LUHNCHK.cbl
++++ b/src/lib/LUHNCHK.cbl
+@@ -35,7 +35,7 @@
+            EVALUATE TRUE
+                WHEN LUHN-OP-VALIDATE
+                    MOVE 2 TO WS-MIN-LEN
+-                   MOVE 19 TO WS-MAX-LEN
++                   MOVE 16 TO WS-MAX-LEN
+                    PERFORM MEASURE-NUMBER
+                    IF LUHN-OK
+                        PERFORM VALIDATE-NUMBER
+diff --git a/tests/property/LUHNPROP.cbl b/tests/property/LUHNPROP.cbl
+index cda161c..3296434 100644
+--- a/tests/property/LUHNPROP.cbl
++++ b/tests/property/LUHNPROP.cbl
+@@ -72,10 +72,10 @@
+            PERFORM CHECK-P3
+            PERFORM CHECK-P4.
+ 
+-      * 1 to 18 random digits.
++      * 1 to 15 random digits.
+        MAKE-PAYLOAD.
+            MOVE SPACES TO WS-PAYLOAD
+-           MOVE 18 TO WS-BELOW
++           MOVE 15 TO WS-BELOW
+                PERFORM PICK-BELOW
+                COMPUTE WS-LEN = WS-PICK + 1
+            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-LEN
+diff --git a/tests/unit/LUHNCHK.cut b/tests/unit/LUHNCHK.cut
+index 21d1168..b0763f7 100644
+--- a/tests/unit/LUHNCHK.cut
++++ b/tests/unit/LUHNCHK.cut
+@@ -84,7 +84,7 @@
+            EXPECT LUHN-BAD-CHAR TO BE TRUE
+            EXPECT LUHN-DIGITS TO BE 11
+ 
+-       TESTCASE "TC-LUHN-009 lengths: 2-19 to validate, 1-18 payload"
++       TESTCASE "TC-LUHN-009 lengths: too short and too long"
+            MOVE "0" TO LUHN-NUMBER
+            PERFORM DISPATCH-OP
+            EXPECT LUHN-BAD-LENGTH TO BE TRUE
+@@ -92,9 +92,6 @@
+            MOVE "00" TO LUHN-NUMBER
+            PERFORM DISPATCH-OP
+            EXPECT LUHN-OK TO BE TRUE
+-           MOVE "0000000000000000000" TO LUHN-NUMBER
+-           PERFORM DISPATCH-OP
+-           EXPECT LUHN-OK TO BE TRUE
+            MOVE "00000000000000000000" TO LUHN-NUMBER
+            PERFORM DISPATCH-OP
+            EXPECT LUHN-BAD-LENGTH TO BE TRUE

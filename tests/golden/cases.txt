@@ -1,0 +1,9 @@
+# Which spec test cases each golden test proves (make check-specs reads this).
+c_cobc_hello: TC-MAP-001
+asm_gcobol_hello: TC-MAP-002
+asm_edges: TC-MAP-003
+long_line: TC-MAP-004
+bad_format: TC-MAP-005
+no_format: TC-MAP-005
+empty: TC-MAP-006
+no_newline: TC-MAP-007

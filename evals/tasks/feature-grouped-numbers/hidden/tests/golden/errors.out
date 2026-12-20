@@ -1,0 +1,6 @@
+VALID    4539-1488-0343-6467
+ERROR    wrong length (01 digits): 1
+ERROR    wrong length (20 digits): 00000000000000000000
+ERROR    wrong length (00 digits): +
+ERROR    not a number: 12a4
+TOTAL 000005 VALID 000001 INVALID 000000 ERROR 000004

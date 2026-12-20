@@ -1,0 +1,8 @@
+# Mutants that cannot change behaviour, so no test can kill them.
+# tools/mutate.py doesn't count these. Format: the key that
+# `tools/mutate.py --list` prints (file:PARAGRAPH:operator:new text), then
+# " # " and why it is equivalent. Review every entry like code: an entry that
+# hides a real gap is a bug.
+src/lib/SRCLINE.cbl:SCAN-LOC:LCR:IF WS-NDIG > 0 OR ENDS-WELL # a file number with no blank after it leaves WS-POS on a non-blank, so the line scan finds no digits either way
+src/lib/SRCLINE.cbl:SKIP-BLANKS:ROR:PERFORM UNTIL WS-POS >= 512 # stopping on a blank in column 512 instead of after it: a scan there finds no digit and the word still ends
+src/lib/SRCLINE.cbl:SKIP-BLANKS:LIT:PERFORM UNTIL WS-POS > 511 # the same mutant as >= 512

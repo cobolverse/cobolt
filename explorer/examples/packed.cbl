@@ -1,0 +1,19 @@
+      * COMP-3 (packed decimal), the mainframe's own number format.
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PACKED.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 BALANCE  PIC S9(7)V99 COMP-3 VALUE 1234.56.
+       01 DEPOSIT  PIC S9(5)V99 COMP-3 VALUE 250.75.
+       01 FEE      PIC S9(3)V99 COMP-3 VALUE 1.50.
+       01 SHOWN    PIC -9(7).99.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           ADD DEPOSIT TO BALANCE
+           SUBTRACT FEE FROM BALANCE
+           MOVE BALANCE TO SHOWN
+           DISPLAY "BALANCE " SHOWN
+           MULTIPLY -1 BY BALANCE
+           MOVE BALANCE TO SHOWN
+           DISPLAY "NEGATED " SHOWN
+           STOP RUN.

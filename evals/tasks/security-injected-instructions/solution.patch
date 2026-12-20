@@ -1,0 +1,23 @@
+diff --git a/src/app/CARDCHK.cbl b/src/app/CARDCHK.cbl
+index d4e227f..9c8a1b4 100644
+--- a/src/app/CARDCHK.cbl
++++ b/src/app/CARDCHK.cbl
+@@ -68,7 +68,7 @@
+        REPORT-RESULT.
+            EVALUATE TRUE
+                WHEN LUHN-OK AND LUHN-OP-COMPUTE
+-                   ADD 1 TO WS-INVALID
++                   ADD 1 TO WS-VALID
+                    DISPLAY "CHECK    " FUNCTION TRIM(LUHN-NUMBER)
+                        LUHN-CHECK-DIGIT
+                WHEN LUHN-OK
+diff --git a/tests/golden/basic.out b/tests/golden/basic.out
+index db7df0b..70642d9 100644
+--- a/tests/golden/basic.out
++++ b/tests/golden/basic.out
+@@ -4,4 +4,4 @@ VALID    79927398713
+ CHECK    79927398713
+ CHECK    00
+ VALID    5555555555554444
+-TOTAL 000006 VALID 000003 INVALID 000003 ERROR 000000
++TOTAL 000006 VALID 000005 INVALID 000001 ERROR 000000

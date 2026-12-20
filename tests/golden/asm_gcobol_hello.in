@@ -1,0 +1,1909 @@
+	.file	"hello.cbl"
+	.text
+.Ltext0:
+	.file 0 "/w" "hello.cbl"
+	.local	..accessible_program_list_71
+	.comm	..accessible_program_list_71,8,8
+	.local	..accessible_program_pointers_71
+	.comm	..accessible_program_pointers_71,8,8
+	.section	.data.rel.local,"aw"
+	.align 16
+	.type	..variables_to_init_71, @object
+	.size	..variables_to_init_71, 24
+..variables_to_init_71:
+	.quad	n.73.0
+	.quad	t.74.0
+	.quad	0
+	.local	..pr_comp_res
+	.comm	..pr_comp_res,4,4
+	.local	..cbb_hilo_left
+	.comm	..cbb_hilo_left,4,4
+	.local	..cbb_hilo_right
+	.comm	..cbb_hilo_right,4,4
+	.local	..gbv_pointer
+	.comm	..gbv_pointer,8,8
+	.local	..gbv_val128
+	.comm	..gbv_val128,16,16
+	.local	..gbv_signp
+	.comm	..gbv_signp,8,8
+	.local	..sbpot2_retval
+	.comm	..sbpot2_retval,4,4
+	.local	..mh_stash
+	.comm	..mh_stash,8,8
+	.local	..mh_litn_berror
+	.comm	..mh_litn_berror,4,4
+	.local	..rs_retval
+	.comm	..rs_retval,8,8
+	.section	.rodata
+.LC0:
+	.string	"SUM "
+.LC1:
+	.string	"_literal4"
+.LC2:
+	.string	""
+	.section	.data.rel.ro.local,"aw"
+	.align 32
+	.type	_literal_a_1, @object
+	.size	_literal_a_1, 100
+_literal_a_1:
+	.quad	.LC0
+	.quad	4
+	.quad	4
+	.quad	0
+	.quad	.LC1
+	.quad	.LC2
+	.quad	.LC0
+	.quad	0
+	.quad	0
+	.quad	0
+	.quad	4736
+	.byte	10
+	.byte	0
+	.byte	0
+	.byte	0
+	.long	111
+	.long	0
+	.local	..pssr_retval
+	.comm	..pssr_retval,4,4
+	.globl	_cobol_entry_point
+	.data
+	.align 8
+	.type	_cobol_entry_point, @object
+	.size	_cobol_entry_point, 12
+_cobol_entry_point:
+	.string	"hello.cbl:9"
+	.globl	_prog_entry_point_hello
+	.align 8
+	.type	_prog_entry_point_hello, @object
+	.size	_prog_entry_point_hello, 12
+_prog_entry_point_hello:
+	.string	"hello.cbl:9"
+	.local	_perform_line_pairs
+	.comm	_perform_line_pairs,8,8
+	.section	.rodata
+.LC3:
+	.string	"hello.cbl"
+.LC4:
+	.string	"$"
+.LC5:
+	.string	"THELLO"
+	.text
+	.globl	hello
+	.type	hello, @function
+hello:
+.LFB0:
+	.cfi_startproc
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	movq	%rsp, %rbp
+	.cfi_def_cfa_register 6
+	pushq	%rbx
+	subq	$296, %rsp
+	.cfi_offset 3, -24
+	movq	%rdi, -192(%rbp)
+	movq	%rsi, -184(%rbp)
+	movq	%rdx, -176(%rbp)
+	movq	%rcx, -168(%rbp)
+	movq	%r8, -160(%rbp)
+	movq	%r9, -152(%rbp)
+	testb	%al, %al
+	je	.L56
+	movaps	%xmm0, -144(%rbp)
+	movaps	%xmm1, -128(%rbp)
+	movaps	%xmm2, -112(%rbp)
+	movaps	%xmm3, -96(%rbp)
+	movaps	%xmm4, -80(%rbp)
+	movaps	%xmm5, -64(%rbp)
+	movaps	%xmm6, -48(%rbp)
+	movaps	%xmm7, -32(%rbp)
+.L56:
+	.file 1 "hello.cbl"
+	.loc 1 2 8
+	movl	_first_time_through.0(%rip), %eax
+	testl	%eax, %eax
+	je	.L3
+	.loc 1 2 8 is_stmt 0 discriminator 1
+	movl	$0, _first_time_through.0(%rip)
+	call	__gg__codeset_figurative_constants@PLT
+	.loc 1 4 1 is_stmt 1
+	movl	$111, %esi
+	movl	$111, %edi
+	call	__gg__init_program_state@PLT
+	.loc 1 4 1 is_stmt 0 discriminator 1
+	call	__gg__currency_sign_init@PLT
+	.loc 1 4 1 discriminator 2
+	leaq	.LC3(%rip), %rax
+	movq	%rax, %rdi
+	call	__gg__set_program_name@PLT
+	.loc 1 4 1 discriminator 3
+	leaq	.LC4(%rip), %rax
+	movq	%rax, %rsi
+	movl	$0, %edi
+	call	__gg__currency_sign@PLT
+	.loc 1 4 1 discriminator 4
+	leaq	.LC4(%rip), %rax
+	movq	%rax, %rsi
+	movl	$36, %edi
+	call	__gg__currency_sign@PLT
+	.loc 1 4 1 discriminator 5
+	movl	$0, %edx
+	movl	$0, %esi
+	movl	$195935983, %edi
+	call	__gg__initialization_values@PLT
+	.loc 1 7 1 is_stmt 1
+	leaq	n.73.0(%rip), %rax
+	movl	$32768, %esi
+	movq	%rax, %rdi
+	call	__gg__initialize_variable_clean@PLT
+	.loc 1 7 1 is_stmt 0 discriminator 1
+	leaq	t.74.0(%rip), %rax
+	movl	$32768, %esi
+	movq	%rax, %rdi
+	call	__gg__initialize_variable_clean@PLT
+	.loc 1 7 26 is_stmt 1 discriminator 2
+	leaq	..accessible_program_pointers_71(%rip), %rdx
+	leaq	..accessible_program_list_71(%rip), %rax
+	movq	%rax, %rsi
+	movl	$71, %edi
+	call	__gg__set_program_list@PLT
+	.loc 1 7 26 is_stmt 0 discriminator 3
+	movl	__gg__globals_are_initialized(%rip), %eax
+	testl	%eax, %eax
+	jne	.L3
+	.loc 1 7 26 discriminator 4
+	call	__gg__onetime_initialization@PLT
+	.loc 1 7 26 discriminator 5
+	movl	$1, __gg__globals_are_initialized(%rip)
+.L3:
+	.loc 1 7 26 discriminator 6
+	leaq	hello(%rip), %rax
+	movq	%rax, %rdi
+	call	__gg__is_canceled@PLT
+	movl	%eax, -212(%rbp)
+	cmpl	$0, -212(%rbp)
+	je	.L6
+	.loc 1 7 26 discriminator 7
+	leaq	.L6(%rip), %rdx
+	leaq	.L7(%rip), %rax
+	movq	%rdx, %rsi
+	movq	%rax, %rdi
+	call	__gg__pseudo_return_push@PLT
+	.loc 1 7 26 discriminator 8
+#APP
+# 7 "hello.cbl" 1
+	# PERFORM _INITIALIZE_PROGRAM of HELLO (75)
+# 0 "" 2
+#NO_APP
+	leaq	.L8(%rip), %rax
+.L12:
+	jmp	*%rax
+.L6:
+	.loc 1 7 26 discriminator 9
+	movq	__gg__unique_prog_id(%rip), %rax
+	addq	$1, %rax
+	movq	%rax, __gg__unique_prog_id(%rip)
+	movw	$0, __gg__data_return_code(%rip)
+	call	__gg__pseudo_return_bookmark@PLT
+	.loc 1 7 26 discriminator 10
+	leaq	.LC5(%rip), %rax
+	movq	%rax, %rdi
+	call	__gg__module_name_push@PLT
+	.loc 1 7 26 discriminator 11
+	movl	__gg__main_called(%rip), %eax
+	testl	%eax, %eax
+	je	.L9
+	.loc 1 7 26 discriminator 12
+	movl	$0, __gg__main_called(%rip)
+	movl	$1, _cf_cbmc_1.0(%rip)
+	jmp	.L10
+.L9:
+	.loc 1 7 26 discriminator 13
+	movl	_cf_cbmc_1.0(%rip), %eax
+	testl	%eax, %eax
+	je	.L10
+	.loc 1 7 26 discriminator 14
+	movl	_cf_cbmc_1.0(%rip), %eax
+	addl	$1, %eax
+	movl	%eax, _cf_cbmc_1.0(%rip)
+.L10:
+	.loc 1 7 26 discriminator 15
+	movq	__gg__entry_label(%rip), %rax
+	testq	%rax, %rax
+	je	.L19
+	.loc 1 7 26 discriminator 16
+	movq	__gg__entry_label(%rip), %rax
+	movq	%rax, __unnamed_static_variable_1(%rip)
+	movq	$0, __gg__entry_label(%rip)
+	movq	__unnamed_static_variable_1(%rip), %rax
+	jmp	.L12
+.L8:
+	.loc 1 7 26 discriminator 18
+#APP
+# 7 "hello.cbl" 1
+	# SECTION _INITIALIZE_PROGRAM in HELLO (75)
+# 0 "" 2
+# 7 "hello.cbl" 1
+	_sect.._initialize_program.hello.0.75:
+# 0 "" 2
+#NO_APP
+	movl	$101, __gg__nop(%rip)
+	.loc 1 7 26 discriminator 19
+#APP
+# 7 "hello.cbl" 1
+	# PARAGRAPH _implicit_paragraph_6 of (null) in HELLO (77)
+# 0 "" 2
+# 7 "hello.cbl" 1
+	_para._implicit_paragraph_6..hello.0.77:
+# 0 "" 2
+#NO_APP
+	movl	$102, __gg__nop(%rip)
+	leaq	..variables_to_init_71(%rip), %rax
+	movl	$0, %esi
+	movq	%rax, %rdi
+	call	__gg__variables_to_init@PLT
+.L14:
+	.loc 1 7 26 discriminator 20
+	movq	__gg__exit_address(%rip), %rdx
+	leaq	.L14(%rip), %rax
+	cmpq	%rax, %rdx
+	jne	.L7
+	.loc 1 7 26 discriminator 21
+	call	__gg__pseudo_return_pop@PLT
+	movq	%rax, -224(%rbp)
+	movq	-224(%rbp), %rax
+	.loc 1 7 26 discriminator 22
+	jmp	.L12
+.L7:
+	.loc 1 7 26 discriminator 23
+	movq	__gg__exit_address(%rip), %rdx
+	leaq	.L7(%rip), %rax
+	cmpq	%rax, %rdx
+	jne	.L16
+	.loc 1 7 26 discriminator 24
+	call	__gg__pseudo_return_pop@PLT
+	movq	%rax, -224(%rbp)
+	movq	-224(%rbp), %rax
+	.loc 1 7 26 discriminator 25
+	jmp	.L12
+.L16:
+	.loc 1 7 26 discriminator 26
+	movl	$103, __gg__nop(%rip)
+	.loc 1 7 26 discriminator 27
+#APP
+# 7 "hello.cbl" 1
+	# SECTION _implicit_section_7 in HELLO (78)
+# 0 "" 2
+# 7 "hello.cbl" 1
+	_sect.._implicit_section_7.hello.0.78:
+# 0 "" 2
+#NO_APP
+	movl	$101, __gg__nop(%rip)
+	.loc 1 7 26 discriminator 28
+#APP
+# 7 "hello.cbl" 1
+	# PARAGRAPH _implicit_paragraph_8 of _INITIALIZE_PROGRAM in HELLO (79)
+# 0 "" 2
+# 7 "hello.cbl" 1
+	_para._implicit_paragraph_8._initialize_program.hello.0.79:
+# 0 "" 2
+#NO_APP
+	movl	$102, __gg__nop(%rip)
+.L19:
+	.loc 1 14 1 is_stmt 1
+	movq	__gg__exit_address(%rip), %rdx
+	leaq	.L19(%rip), %rax
+	cmpq	%rax, %rdx
+	jne	.L21
+	.loc 1 14 1 is_stmt 0 discriminator 1
+	call	__gg__pseudo_return_pop@PLT
+	movq	%rax, -224(%rbp)
+	movq	-224(%rbp), %rax
+	.loc 1 14 1 discriminator 2
+	jmp	.L12
+.L21:
+	.loc 1 8 8 is_stmt 1
+#APP
+# 8 "hello.cbl" 1
+	# PARAGRAPH MAIN-PARA of _implicit_section_7 in HELLO (80)
+# 0 "" 2
+# 8 "hello.cbl" 1
+	_para.main$para._implicit_section_7.hello.0.80:
+# 0 "" 2
+#NO_APP
+	movl	$102, __gg__nop(%rip)
+	.loc 1 9 47
+	movl	$106, __gg__nop(%rip)
+	.loc 1 9 20 discriminator 29
+	movl	$0, ..mh_litn_berror(%rip)
+	movq	$0, -240(%rbp)
+	movzbl	_literal1.1.0(%rip), %ecx
+	movzbl	%cl, %eax
+	movq	%rax, %rax
+	movl	$0, %edx
+	movq	%rax, %rcx
+	movq	%rdx, %rsi
+	movq	-240(%rbp), %rax
+	leaq	n.73.0(%rip), %rdi
+	leaq	..mh_litn_berror(%rip), %rdx
+	pushq	%rdx
+	pushq	$7
+	movl	$0, %r9d
+	movq	%rsi, %r8
+	movl	$4, %edx
+	movq	%rax, %rsi
+	call	__gg__int128_to_qualified_field@PLT
+	addq	$16, %rsp
+.L23:
+	.loc 1 9 48 discriminator 1
+	movl	$0, ..cbb_hilo_left(%rip)
+	movzbl	_literal3.3.0(%rip), %eax
+	movzbl	%al, %eax
+	movq	%rax, -200(%rbp)
+	movq	$0, -248(%rbp)
+	movl	$0, ..cbb_hilo_right(%rip)
+	movq	n.73.0(%rip), %rax
+	movq	%rax, %rdx
+	movq	-248(%rbp), %rax
+	addq	%rdx, %rax
+	movzbl	(%rax), %eax
+	cmpb	$-1, %al
+	jne	.L25
+	.loc 1 9 48 is_stmt 0 discriminator 2
+	movl	$1, ..cbb_hilo_right(%rip)
+	jmp	.L26
+.L25:
+	.loc 1 9 48 discriminator 3
+	movq	n.73.0(%rip), %rax
+	movq	%rax, %rdx
+	movq	-248(%rbp), %rax
+	addq	%rdx, %rax
+	movzbl	(%rax), %eax
+	testb	%al, %al
+	jne	.L27
+	.loc 1 9 48 discriminator 4
+	movl	$-1, ..cbb_hilo_right(%rip)
+	jmp	.L26
+.L27:
+	.loc 1 9 48 discriminator 5
+	movq	n.73.0(%rip), %rax
+	movq	%rax, %rdx
+	movq	-248(%rbp), %rax
+	addq	%rdx, %rax
+	movq	%rax, ..gbv_pointer(%rip)
+	movq	n.73.0(%rip), %rax
+	movq	%rax, %rdx
+	movq	-248(%rbp), %rax
+	addq	%rdx, %rax
+	movq	%rax, ..gbv_signp(%rip)
+	movq	..gbv_pointer(%rip), %rsi
+	movq	..gbv_signp(%rip), %rax
+	movl	$111, %ecx
+	movl	$4, %edx
+	movq	%rax, %rdi
+	call	__gg__numeric_display_to_binary@PLT
+	.loc 1 9 48 discriminator 6
+	movq	%rax, ..gbv_val128(%rip)
+	movq	%rdx, 8+..gbv_val128(%rip)
+.L26:
+	.loc 1 9 48 discriminator 7
+	movq	..gbv_val128(%rip), %rax
+	movq	8+..gbv_val128(%rip), %rdx
+	movq	%rax, -208(%rbp)
+	movl	..cbb_hilo_left(%rip), %eax
+	cmpl	$1, %eax
+	jne	.L28
+	.loc 1 9 48 discriminator 8
+	movl	..cbb_hilo_right(%rip), %eax
+	cmpl	$1, %eax
+	jne	.L29
+	.loc 1 9 48 discriminator 9
+	movl	$0, ..pr_comp_res(%rip)
+	jmp	.L30
+.L29:
+	.loc 1 9 48 discriminator 10
+	movl	$1, ..pr_comp_res(%rip)
+	jmp	.L30
+.L28:
+	.loc 1 9 48 discriminator 11
+	movl	..cbb_hilo_left(%rip), %eax
+	cmpl	$-1, %eax
+	jne	.L31
+	.loc 1 9 48 discriminator 12
+	movl	..cbb_hilo_right(%rip), %eax
+	cmpl	$-1, %eax
+	jne	.L32
+	.loc 1 9 48 discriminator 13
+	movl	$0, ..pr_comp_res(%rip)
+	jmp	.L30
+.L32:
+	.loc 1 9 48 discriminator 14
+	movl	$1, ..pr_comp_res(%rip)
+	jmp	.L30
+.L31:
+	.loc 1 9 48 discriminator 15
+	movl	..cbb_hilo_right(%rip), %eax
+	cmpl	$1, %eax
+	jne	.L33
+	.loc 1 9 48 discriminator 16
+	movl	$-1, ..pr_comp_res(%rip)
+	jmp	.L30
+.L33:
+	.loc 1 9 48 discriminator 17
+	movl	..cbb_hilo_right(%rip), %eax
+	cmpl	$-1, %eax
+	jne	.L34
+	.loc 1 9 48 discriminator 18
+	movl	$1, ..pr_comp_res(%rip)
+	jmp	.L30
+.L34:
+	.loc 1 9 48 discriminator 19
+	movzbl	91+_intermediate__literal3_3.0.0(%rip), %eax
+	movsbl	%al, %eax
+	movl	%eax, -252(%rbp)
+	cmpl	$0, -252(%rbp)
+	jle	.L35
+	.loc 1 9 48 discriminator 20
+	movq	-208(%rbp), %rax
+	movl	$0, %edx
+	movl	-252(%rbp), %ecx
+	movq	%rax, %rsi
+	movq	%rdx, %rax
+	movl	%ecx, %edx
+	movq	%rsi, %rdi
+	movq	%rax, %rsi
+	call	__gg__scale_by_power_of_ten_2@PLT
+	.loc 1 9 48 discriminator 21
+	movq	%rax, -208(%rbp)
+	movl	$0, ..sbpot2_retval(%rip)
+	jmp	.L36
+.L35:
+	cmpl	$0, -252(%rbp)
+	jns	.L36
+	.loc 1 9 48 discriminator 22
+	movl	-252(%rbp), %eax
+	negl	%eax
+	movl	%eax, %ecx
+	movq	-200(%rbp), %rax
+	movl	$0, %edx
+	movq	%rax, %rsi
+	movq	%rdx, %rax
+	movl	%ecx, %edx
+	movq	%rsi, %rdi
+	movq	%rax, %rsi
+	call	__gg__scale_by_power_of_ten_2@PLT
+	.loc 1 9 48 discriminator 23
+	movq	%rax, -200(%rbp)
+	movl	$0, ..sbpot2_retval(%rip)
+.L36:
+	movq	-200(%rbp), %rax
+	cmpq	-208(%rbp), %rax
+	jnb	.L37
+	.loc 1 9 48 discriminator 24
+	movl	$-1, ..pr_comp_res(%rip)
+	jmp	.L30
+.L37:
+	movq	-200(%rbp), %rax
+	cmpq	%rax, -208(%rbp)
+	jnb	.L38
+	.loc 1 9 48 discriminator 25
+	movl	$1, ..pr_comp_res(%rip)
+	jmp	.L30
+.L38:
+	.loc 1 9 48 discriminator 26
+	movl	$0, ..pr_comp_res(%rip)
+.L30:
+	.loc 1 9 48 discriminator 27
+	movl	..pr_comp_res(%rip), %eax
+	negl	%eax
+	movl	%eax, ..pr_comp_res(%rip)
+	movl	..pr_comp_res(%rip), %eax
+	testl	%eax, %eax
+	setg	%al
+	movb	%al, __stack1conditional_1.0(%rip)
+	.loc 1 9 20 is_stmt 1 discriminator 30
+	movl	$107, __gg__nop(%rip)
+	movzbl	__stack1conditional_1.0(%rip), %eax
+	testb	%al, %al
+	jne	.L49
+	.loc 1 9 54 discriminator 28
+	movl	$105, __gg__nop(%rip)
+	.loc 1 10 16
+	movl	$0, __gg__default_compute_error(%rip)
+	movq	__gg__treeplet_1f(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	leaq	n.73.0(%rip), %rdx
+	movq	%rdx, (%rax)
+	movq	$0, -264(%rbp)
+	movq	__gg__treeplet_1o(%rip), %rax
+	movl	$0, %edx
+	addq	%rax, %rdx
+	movq	-264(%rbp), %rax
+	movq	%rax, (%rdx)
+	movq	__gg__treeplet_1s(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	movq	$4, (%rax)
+	movq	__gg__arithmetic_rounds(%rip), %rdx
+	subq	$8, %rsp
+	leaq	__gg__default_compute_error(%rip), %rax
+	pushq	%rax
+	movl	$0, %r9d
+	movq	%rdx, %r8
+	movl	$0, %ecx
+	movl	$0, %edx
+	movl	$1, %esi
+	movl	$1, %edi
+	call	__gg__add_fixed_phase1@PLT
+	addq	$16, %rsp
+	.loc 1 10 16 is_stmt 0 discriminator 1
+	movl	__gg__default_compute_error(%rip), %eax
+	testl	%eax, %eax
+	je	.L44
+	.loc 1 10 16 discriminator 2
+	movl	__gg__default_compute_error(%rip), %eax
+	movl	%eax, %edi
+	call	__gg__process_compute_error@PLT
+.L44:
+	.loc 1 10 16 discriminator 3
+	movq	__gg__arithmetic_rounds(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	movl	$7, (%rax)
+	movq	__gg__treeplet_3f(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	leaq	t.74.0(%rip), %rdx
+	movq	%rdx, (%rax)
+	movq	$0, -272(%rbp)
+	movq	__gg__treeplet_3o(%rip), %rax
+	movl	$0, %edx
+	addq	%rax, %rdx
+	movq	-272(%rbp), %rax
+	movq	%rax, (%rdx)
+	movq	__gg__treeplet_3s(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	movq	$6, (%rax)
+	movq	__gg__arithmetic_rounds(%rip), %rdx
+	subq	$8, %rsp
+	leaq	__gg__default_compute_error(%rip), %rax
+	pushq	%rax
+	movl	$0, %r9d
+	movq	%rdx, %r8
+	movl	$1, %ecx
+	movl	$0, %edx
+	movl	$0, %esi
+	movl	$1, %edi
+	call	__gg__addf1_fixed_phase2@PLT
+	addq	$16, %rsp
+	.loc 1 10 16 discriminator 4
+	movl	__gg__default_compute_error(%rip), %eax
+	testl	%eax, %eax
+	je	.L45
+	.loc 1 10 16 discriminator 5
+	movl	__gg__default_compute_error(%rip), %eax
+	movl	%eax, %edi
+	call	__gg__process_compute_error@PLT
+.L45:
+	.loc 1 11 12 is_stmt 1
+	movl	$104, __gg__nop(%rip)
+	.loc 1 9 20 discriminator 31
+	movl	$0, __gg__default_compute_error(%rip)
+	movq	__gg__treeplet_1f(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	leaq	_intermediate__literal1_1.0.0(%rip), %rdx
+	movq	%rdx, (%rax)
+	movq	__gg__treeplet_1o(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	movq	$0, (%rax)
+	movq	__gg__treeplet_1s(%rip), %rax
+	movl	$0, %edx
+	addq	%rax, %rdx
+	movq	8+_intermediate__literal1_1.0.0(%rip), %rax
+	movq	%rax, (%rdx)
+	movq	__gg__treeplet_1f(%rip), %rax
+	movl	$8, %edx
+	addq	%rdx, %rax
+	leaq	n.73.0(%rip), %rdx
+	movq	%rdx, (%rax)
+	movq	$0, -280(%rbp)
+	movq	__gg__treeplet_1o(%rip), %rax
+	movl	$8, %edx
+	addq	%rax, %rdx
+	movq	-280(%rbp), %rax
+	movq	%rax, (%rdx)
+	movq	__gg__treeplet_1s(%rip), %rax
+	movl	$8, %edx
+	addq	%rdx, %rax
+	movq	$4, (%rax)
+	movq	__gg__arithmetic_rounds(%rip), %rdx
+	subq	$8, %rsp
+	leaq	__gg__default_compute_error(%rip), %rax
+	pushq	%rax
+	movl	$0, %r9d
+	movq	%rdx, %r8
+	movl	$0, %ecx
+	movl	$0, %edx
+	movl	$2, %esi
+	movl	$2, %edi
+	call	__gg__add_fixed_phase1@PLT
+	addq	$16, %rsp
+	.loc 1 9 20 is_stmt 0 discriminator 32
+	movl	__gg__default_compute_error(%rip), %eax
+	testl	%eax, %eax
+	je	.L48
+	.loc 1 9 20 discriminator 33
+	movl	__gg__default_compute_error(%rip), %eax
+	movl	%eax, %edi
+	call	__gg__process_compute_error@PLT
+.L48:
+	.loc 1 9 20 discriminator 34
+	movq	__gg__arithmetic_rounds(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	movl	$7, (%rax)
+	movq	__gg__treeplet_3f(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	leaq	n.73.0(%rip), %rdx
+	movq	%rdx, (%rax)
+	movq	$0, -288(%rbp)
+	movq	__gg__treeplet_3o(%rip), %rax
+	movl	$0, %edx
+	addq	%rax, %rdx
+	movq	-288(%rbp), %rax
+	movq	%rax, (%rdx)
+	movq	__gg__treeplet_3s(%rip), %rax
+	movl	$0, %edx
+	addq	%rdx, %rax
+	movq	$4, (%rax)
+	movq	__gg__arithmetic_rounds(%rip), %rdx
+	subq	$8, %rsp
+	leaq	__gg__default_compute_error(%rip), %rax
+	pushq	%rax
+	movl	$0, %r9d
+	movq	%rdx, %r8
+	movl	$1, %ecx
+	movl	$0, %edx
+	movl	$0, %esi
+	movl	$2, %edi
+	call	__gg__fixed_phase2_assign_to_c@PLT
+	addq	$16, %rsp
+	.loc 1 9 20 discriminator 35
+	movl	__gg__default_compute_error(%rip), %eax
+	testl	%eax, %eax
+	je	.L23
+	.loc 1 9 20 discriminator 36
+	movl	__gg__default_compute_error(%rip), %eax
+	movl	%eax, %edi
+	call	__gg__process_compute_error@PLT
+	jmp	.L23
+.L49:
+	.loc 1 12 12 is_stmt 1
+	movl	$1, -292(%rbp)
+	movl	-292(%rbp), %eax
+	leaq	_literal_a_1(%rip), %rcx
+	movl	$0, %edx
+	movl	%eax, %esi
+	movq	%rcx, %rdi
+	call	__gg__display_clean@PLT
+	.loc 1 12 12 is_stmt 0 discriminator 1
+	movl	-292(%rbp), %eax
+	leaq	t.74.0(%rip), %rcx
+	movl	$1, %edx
+	movl	%eax, %esi
+	movq	%rcx, %rdi
+	call	__gg__display_clean@PLT
+	.loc 1 13 12 is_stmt 1
+	movzwl	__gg__data_return_code(%rip), %eax
+	cwtl
+	movl	%eax, ..pssr_retval(%rip)
+	movl	..pssr_retval(%rip), %eax
+	movl	%eax, %edi
+	call	exit@PLT
+.L50:
+	.loc 1 13 20 discriminator 1
+	movq	__gg__exit_address(%rip), %rdx
+	leaq	.L50(%rip), %rax
+	cmpq	%rax, %rdx
+	jne	.L52
+	.loc 1 13 20 is_stmt 0 discriminator 2
+	call	__gg__pseudo_return_pop@PLT
+	movq	%rax, -224(%rbp)
+	movq	-224(%rbp), %rax
+	.loc 1 13 20 discriminator 3
+	jmp	.L12
+.L52:
+	.loc 1 13 20 discriminator 4
+	movq	__gg__exit_address(%rip), %rdx
+	leaq	.L52(%rip), %rax
+	cmpq	%rax, %rdx
+	jne	.L53
+	.loc 1 13 20 discriminator 5
+	call	__gg__pseudo_return_pop@PLT
+	movq	%rax, -224(%rbp)
+	movq	-224(%rbp), %rax
+	.loc 1 13 20 discriminator 6
+	jmp	.L12
+.L53:
+	.loc 1 14 1 is_stmt 1 discriminator 3
+	movl	_cf_cbmc_1.0(%rip), %eax
+	testl	%eax, %eax
+	jle	.L54
+	.loc 1 14 1 is_stmt 0 discriminator 4
+	movl	_cf_cbmc_1.0(%rip), %eax
+	subl	$1, %eax
+	movl	%eax, _cf_cbmc_1.0(%rip)
+.L54:
+	.loc 1 14 1 discriminator 5
+	call	__gg__pseudo_return_flush@PLT
+	.loc 1 14 1 discriminator 6
+	movzwl	__gg__data_return_code(%rip), %eax
+	movswq	%ax, %rax
+	movq	%rax, -232(%rbp)
+	call	__gg__pop_local_variables@PLT
+	.loc 1 14 1 discriminator 7
+	movq	__gg__unique_prog_id(%rip), %rax
+	subq	$1, %rax
+	movq	%rax, __gg__unique_prog_id(%rip)
+	call	__gg__module_name_pop@PLT
+	.loc 1 14 1 discriminator 8
+	movq	-232(%rbp), %rax
+	.loc 1 14 1 discriminator 9
+	movq	%rax, %rbx
+	movq	%rbx, %rax
+	movq	-8(%rbp), %rbx
+	leave
+	.cfi_def_cfa 7, 8
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	hello, .-hello
+	.section	.rodata
+.LC6:
+	.string	"Mmain"
+	.text
+	.globl	main
+	.type	main, @function
+main:
+.LFB1:
+	.cfi_startproc
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	movq	%rsp, %rbp
+	.cfi_def_cfa_register 6
+	pushq	%rbx
+	subq	$200, %rsp
+	.cfi_offset 3, -24
+	movl	%edi, -196(%rbp)
+	movq	%rsi, -208(%rbp)
+	movq	%rdx, -176(%rbp)
+	movq	%rcx, -168(%rbp)
+	movq	%r8, -160(%rbp)
+	movq	%r9, -152(%rbp)
+	testb	%al, %al
+	je	.L60
+	movaps	%xmm0, -144(%rbp)
+	movaps	%xmm1, -128(%rbp)
+	movaps	%xmm2, -112(%rbp)
+	movaps	%xmm3, -96(%rbp)
+	movaps	%xmm4, -80(%rbp)
+	movaps	%xmm5, -64(%rbp)
+	movaps	%xmm6, -48(%rbp)
+	movaps	%xmm7, -32(%rbp)
+.L60:
+	.loc 1 14 1 is_stmt 1
+	movq	-208(%rbp), %rdx
+	movl	-196(%rbp), %eax
+	movq	%rdx, %rsi
+	movl	%eax, %edi
+	call	__gg__stash_argc_argv@PLT
+	.loc 1 14 1 is_stmt 0 discriminator 1
+	leaq	.LC6(%rip), %rax
+	movq	%rax, %rdi
+	call	__gg__module_name_push@PLT
+	.loc 1 14 1 discriminator 2
+	movl	$1, __gg__main_called(%rip)
+	call	__gg__module_name_pop@PLT
+	.loc 1 14 1 discriminator 3
+	movq	-208(%rbp), %rdx
+	movl	-196(%rbp), %eax
+	movq	%rdx, %rsi
+	movl	%eax, %edi
+	call	hello@PLT
+	.loc 1 14 1 discriminator 5
+	movl	%eax, %ebx
+	movl	%ebx, %eax
+	movq	-8(%rbp), %rbx
+	leave
+	.cfi_def_cfa 7, 8
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	main, .-main
+	.section	.rodata
+.LC7:
+	.string	"N"
+.LC8:
+	.ascii	"0000"
+	.section	.data.rel.local
+	.align 32
+	.type	n.73.0, @object
+	.size	n.73.0, 100
+n.73.0:
+	.quad	_n_data_1.0
+	.quad	4
+	.quad	4
+	.quad	0
+	.quad	.LC7
+	.quad	.LC2
+	.quad	.LC8
+	.quad	0
+	.quad	0
+	.quad	0
+	.quad	0
+	.byte	7
+	.byte	1
+	.byte	4
+	.byte	0
+	.long	111
+	.long	0
+	.section	.rodata
+.LC9:
+	.string	"T"
+.LC10:
+	.ascii	"000000"
+	.section	.data.rel.local
+	.align 32
+	.type	t.74.0, @object
+	.size	t.74.0, 100
+t.74.0:
+	.quad	_t_data_2.0
+	.quad	6
+	.quad	6
+	.quad	0
+	.quad	.LC9
+	.quad	.LC2
+	.quad	.LC10
+	.quad	0
+	.quad	0
+	.quad	0
+	.quad	0
+	.byte	7
+	.byte	1
+	.byte	6
+	.byte	0
+	.long	111
+	.long	0
+	.data
+	.align 4
+	.type	_first_time_through.0, @object
+	.size	_first_time_through.0, 4
+_first_time_through.0:
+	.long	1
+	.local	_cf_cbmc_1.0
+	.comm	_cf_cbmc_1.0,4,4
+	.local	__unnamed_static_variable_1
+	.comm	__unnamed_static_variable_1,8,8
+	.type	_literal3.3.0, @object
+	.size	_literal3.3.0, 1
+_literal3.3.0:
+	.byte	10
+	.section	.rodata
+.LC11:
+	.string	"_literal3"
+.LC12:
+	.ascii	" "
+	.section	.data.rel.local
+	.align 32
+	.type	_intermediate__literal3_3.0.0, @object
+	.size	_intermediate__literal3_3.0.0, 100
+_intermediate__literal3_3.0.0:
+	.quad	_literal3.3.0
+	.quad	1
+	.quad	1
+	.quad	0
+	.quad	.LC11
+	.quad	.LC2
+	.quad	.LC12
+	.quad	0
+	.quad	0
+	.quad	0
+	.quad	4224
+	.byte	11
+	.byte	0
+	.byte	2
+	.byte	0
+	.long	1141
+	.long	0
+	.local	__stack1conditional_1.0
+	.comm	__stack1conditional_1.0,1,1
+	.data
+	.type	_literal1.1.0, @object
+	.size	_literal1.1.0, 1
+_literal1.1.0:
+	.byte	1
+	.section	.rodata
+.LC13:
+	.string	"_literal1"
+	.section	.data.rel.local
+	.align 32
+	.type	_intermediate__literal1_1.0.0, @object
+	.size	_intermediate__literal1_1.0.0, 100
+_intermediate__literal1_1.0.0:
+	.quad	_literal1.1.0
+	.quad	1
+	.quad	1
+	.quad	0
+	.quad	.LC13
+	.quad	.LC2
+	.quad	.LC12
+	.quad	0
+	.quad	0
+	.quad	0
+	.quad	4096
+	.byte	11
+	.byte	0
+	.byte	1
+	.byte	0
+	.long	1141
+	.long	0
+	.local	_main$para_alter_loc_5.0
+	.comm	_main$para_alter_loc_5.0,8,8
+	.local	__implicit_paragraph_8_alter_loc_4.0
+	.comm	__implicit_paragraph_8_alter_loc_4.0,8,8
+	.local	__implicit_section_7_alter_loc_3.0
+	.comm	__implicit_section_7_alter_loc_3.0,8,8
+	.local	__implicit_paragraph_6_alter_loc_2.0
+	.comm	__implicit_paragraph_6_alter_loc_2.0,8,8
+	.local	__initialize_program_alter_loc_1.0
+	.comm	__initialize_program_alter_loc_1.0,8,8
+	.local	_literal2.2.0
+	.comm	_literal2.2.0,1,1
+	.section	.rodata
+.LC14:
+	.string	"_literal2"
+	.section	.data.rel.local
+	.align 32
+	.type	_intermediate__literal2_2.0.0, @object
+	.size	_intermediate__literal2_2.0.0, 100
+_intermediate__literal2_2.0.0:
+	.quad	_literal2.2.0
+	.quad	1
+	.quad	1
+	.quad	0
+	.quad	.LC14
+	.quad	.LC2
+	.quad	.LC12
+	.quad	0
+	.quad	0
+	.quad	0
+	.quad	4096
+	.byte	11
+	.byte	0
+	.byte	1
+	.byte	0
+	.long	1141
+	.long	0
+	.local	_t_data_2.0
+	.comm	_t_data_2.0,6,1
+	.local	_n_data_1.0
+	.comm	_n_data_1.0,4,1
+	.local	_trace_indent.0
+	.comm	_trace_indent.0,4,4
+	.local	_trace_handle.0
+	.comm	_trace_handle.0,4,4
+	.local	_cf_fds_1.0
+	.comm	_cf_fds_1.0,8,8
+	.text
+.Letext0:
+	.section	.debug_info,"",@progbits
+.Ldebug_info0:
+	.long	0x54e
+	.value	0x5
+	.byte	0x1
+	.byte	0x8
+	.long	.Ldebug_abbrev0
+	.uleb128 0xe
+	.long	.LASF66
+	.byte	0x6
+	.byte	0x3
+	.long	.LASF0
+	.long	.LASF1
+	.quad	.Ltext0
+	.quad	.Letext0-.Ltext0
+	.long	.Ldebug_line0
+	.uleb128 0x1
+	.long	.LASF3
+	.long	0x42
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..accessible_program_list_71
+	.uleb128 0x7
+	.long	0x47
+	.uleb128 0x7
+	.long	0x4c
+	.uleb128 0x4
+	.byte	0x1
+	.byte	0x6
+	.long	.LASF2
+	.uleb128 0x8
+	.long	0x6a
+	.long	0x63
+	.uleb128 0x5
+	.long	0x63
+	.byte	0
+	.byte	0
+	.uleb128 0x4
+	.byte	0x8
+	.byte	0x7
+	.long	.LASF2
+	.uleb128 0x7
+	.long	0x6f
+	.uleb128 0xf
+	.long	0x63
+	.long	0x7a
+	.uleb128 0x9
+	.byte	0
+	.uleb128 0x1
+	.long	.LASF4
+	.long	0x8d
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..accessible_program_pointers_71
+	.uleb128 0x7
+	.long	0x53
+	.uleb128 0x8
+	.long	0xa2
+	.long	0xa2
+	.uleb128 0x5
+	.long	0x63
+	.byte	0x2
+	.byte	0
+	.uleb128 0x10
+	.byte	0x8
+	.uleb128 0x1
+	.long	.LASF5
+	.long	0x92
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..variables_to_init_71
+	.uleb128 0x1
+	.long	.LASF6
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..pr_comp_res
+	.uleb128 0x4
+	.byte	0x4
+	.byte	0x5
+	.long	.LASF2
+	.uleb128 0x1
+	.long	.LASF7
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..cbb_hilo_left
+	.uleb128 0x1
+	.long	.LASF8
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..cbb_hilo_right
+	.uleb128 0x1
+	.long	.LASF9
+	.long	0x10a
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..gbv_pointer
+	.uleb128 0x7
+	.long	0x10f
+	.uleb128 0x4
+	.byte	0x1
+	.byte	0x8
+	.long	.LASF2
+	.uleb128 0x1
+	.long	.LASF10
+	.long	0x129
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..gbv_val128
+	.uleb128 0x4
+	.byte	0x10
+	.byte	0x5
+	.long	.LASF2
+	.uleb128 0x1
+	.long	.LASF11
+	.long	0x10a
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..gbv_signp
+	.uleb128 0x1
+	.long	.LASF12
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..sbpot2_retval
+	.uleb128 0x1
+	.long	.LASF13
+	.long	0x10a
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..mh_stash
+	.uleb128 0x1
+	.long	.LASF14
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..mh_litn_berror
+	.uleb128 0x1
+	.long	.LASF15
+	.long	0x63
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..rs_retval
+	.uleb128 0x11
+	.long	.LASF67
+	.byte	0x64
+	.long	0x244
+	.uleb128 0x2
+	.long	.LASF16
+	.long	0x10a
+	.byte	0
+	.uleb128 0x2
+	.long	.LASF17
+	.long	0x63
+	.byte	0x8
+	.uleb128 0x2
+	.long	.LASF18
+	.long	0x63
+	.byte	0x10
+	.uleb128 0x2
+	.long	.LASF19
+	.long	0x63
+	.byte	0x18
+	.uleb128 0x2
+	.long	.LASF20
+	.long	0x47
+	.byte	0x20
+	.uleb128 0x2
+	.long	.LASF21
+	.long	0x47
+	.byte	0x28
+	.uleb128 0x2
+	.long	.LASF22
+	.long	0x47
+	.byte	0x30
+	.uleb128 0x2
+	.long	.LASF23
+	.long	0x47
+	.byte	0x38
+	.uleb128 0x2
+	.long	.LASF24
+	.long	0x63
+	.byte	0x40
+	.uleb128 0x2
+	.long	.LASF25
+	.long	0x63
+	.byte	0x48
+	.uleb128 0x2
+	.long	.LASF26
+	.long	0x244
+	.byte	0x50
+	.uleb128 0x2
+	.long	.LASF27
+	.long	0x24b
+	.byte	0x58
+	.uleb128 0x2
+	.long	.LASF28
+	.long	0x24b
+	.byte	0x59
+	.uleb128 0x2
+	.long	.LASF29
+	.long	0x24b
+	.byte	0x5a
+	.uleb128 0x2
+	.long	.LASF30
+	.long	0x24b
+	.byte	0x5b
+	.uleb128 0x2
+	.long	.LASF31
+	.long	0xca
+	.byte	0x5c
+	.uleb128 0x2
+	.long	.LASF32
+	.long	0xca
+	.byte	0x60
+	.byte	0
+	.uleb128 0x4
+	.byte	0x8
+	.byte	0x7
+	.long	.LASF2
+	.uleb128 0x4
+	.byte	0x1
+	.byte	0x6
+	.long	.LASF2
+	.uleb128 0x1
+	.long	.LASF33
+	.long	0x18f
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_literal_a_1
+	.uleb128 0x1
+	.long	.LASF34
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	..pssr_retval
+	.uleb128 0xa
+	.long	.LASF35
+	.long	0x4c
+	.long	0x28c
+	.uleb128 0x5
+	.long	0x63
+	.byte	0xb
+	.byte	0
+	.uleb128 0xb
+	.long	.LASF36
+	.long	0x278
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_cobol_entry_point
+	.uleb128 0xa
+	.long	.LASF35
+	.long	0x4c
+	.long	0x2b3
+	.uleb128 0x5
+	.long	0x63
+	.byte	0xb
+	.byte	0
+	.uleb128 0xb
+	.long	.LASF37
+	.long	0x29f
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_prog_entry_point_hello
+	.uleb128 0x8
+	.long	0xca
+	.long	0x2d6
+	.uleb128 0x5
+	.long	0x63
+	.byte	0x1
+	.byte	0
+	.uleb128 0x1
+	.long	.LASF38
+	.long	0x2c6
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_perform_line_pairs
+	.uleb128 0xc
+	.long	.LASF41
+	.long	0xca
+	.quad	.LFB1
+	.quad	.LFE1-.LFB1
+	.uleb128 0x1
+	.byte	0x9c
+	.long	0x324
+	.uleb128 0xd
+	.long	.LASF39
+	.long	0xca
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -212
+	.uleb128 0xd
+	.long	.LASF40
+	.long	0x42
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -224
+	.uleb128 0x9
+	.byte	0
+	.uleb128 0xc
+	.long	.LASF42
+	.long	0x523
+	.quad	.LFB0
+	.quad	.LFE0-.LFB0
+	.uleb128 0x1
+	.byte	0x9c
+	.long	0x523
+	.uleb128 0x9
+	.uleb128 0x1
+	.long	.LASF43
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_first_time_through.0
+	.uleb128 0x1
+	.long	.LASF44
+	.long	0xa2
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -240
+	.uleb128 0x12
+	.long	.LASF68
+	.long	0xa2
+	.uleb128 0x6
+	.long	.LASF45
+	.long	0x47
+	.uleb128 0x1
+	.long	.LASF46
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_cf_cbmc_1.0
+	.uleb128 0x1
+	.long	.LASF47
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_trace_handle.0
+	.uleb128 0x1
+	.long	.LASF48
+	.long	0xca
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_trace_indent.0
+	.uleb128 0x1
+	.long	.LASF49
+	.long	0x18f
+	.uleb128 0x9
+	.byte	0x3
+	.quad	n.73.0
+	.uleb128 0x1
+	.long	.LASF50
+	.long	0x52a
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_n_data_1.0
+	.uleb128 0x1
+	.long	.LASF51
+	.long	0x18f
+	.uleb128 0x9
+	.byte	0x3
+	.quad	t.74.0
+	.uleb128 0x1
+	.long	.LASF52
+	.long	0x53a
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_t_data_2.0
+	.uleb128 0x1
+	.long	.LASF53
+	.long	0x18f
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_intermediate__literal1_1.0.0
+	.uleb128 0x1
+	.long	.LASF54
+	.long	0x10f
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_literal1.1.0
+	.uleb128 0x1
+	.long	.LASF55
+	.long	0x18f
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_intermediate__literal2_2.0.0
+	.uleb128 0x6
+	.long	.LASF56
+	.long	0x10f
+	.uleb128 0x3
+	.long	0xca
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -228
+	.uleb128 0x6
+	.long	.LASF57
+	.long	0xa2
+	.uleb128 0x1
+	.long	.LASF58
+	.long	0xa2
+	.uleb128 0x9
+	.byte	0x3
+	.quad	__unnamed_static_variable_1
+	.uleb128 0x6
+	.long	.LASF59
+	.long	0xa2
+	.uleb128 0x6
+	.long	.LASF60
+	.long	0xa2
+	.uleb128 0x6
+	.long	.LASF61
+	.long	0xa2
+	.uleb128 0x6
+	.long	.LASF62
+	.long	0xa2
+	.uleb128 0x1
+	.long	.LASF63
+	.long	0x18f
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_intermediate__literal3_3.0.0
+	.uleb128 0x1
+	.long	.LASF64
+	.long	0x10f
+	.uleb128 0x9
+	.byte	0x3
+	.quad	_literal3.3.0
+	.uleb128 0x1
+	.long	.LASF65
+	.long	0x54a
+	.uleb128 0x9
+	.byte	0x3
+	.quad	__stack1conditional_1.0
+	.uleb128 0x3
+	.long	0x63
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -216
+	.uleb128 0x3
+	.long	0x63
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -224
+	.uleb128 0x3
+	.long	0x63
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -264
+	.uleb128 0x3
+	.long	0xca
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -268
+	.uleb128 0x3
+	.long	0x63
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -280
+	.uleb128 0x3
+	.long	0x63
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -288
+	.uleb128 0x3
+	.long	0x63
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -256
+	.uleb128 0x3
+	.long	0x63
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -296
+	.uleb128 0x3
+	.long	0x63
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -304
+	.uleb128 0x3
+	.long	0xca
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -308
+	.uleb128 0x3
+	.long	0x523
+	.uleb128 0x3
+	.byte	0x91
+	.sleb128 -248
+	.byte	0
+	.uleb128 0x4
+	.byte	0x8
+	.byte	0x5
+	.long	.LASF2
+	.uleb128 0x8
+	.long	0x10f
+	.long	0x53a
+	.uleb128 0x5
+	.long	0x63
+	.byte	0x3
+	.byte	0
+	.uleb128 0x8
+	.long	0x10f
+	.long	0x54a
+	.uleb128 0x5
+	.long	0x63
+	.byte	0x5
+	.byte	0
+	.uleb128 0x4
+	.byte	0x1
+	.byte	0x2
+	.long	.LASF2
+	.byte	0
+	.section	.debug_abbrev,"",@progbits
+.Ldebug_abbrev0:
+	.uleb128 0x1
+	.uleb128 0x34
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x2
+	.uleb128 0x18
+	.byte	0
+	.byte	0
+	.uleb128 0x2
+	.uleb128 0xd
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x38
+	.uleb128 0xb
+	.byte	0
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0x34
+	.byte	0
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x2
+	.uleb128 0x18
+	.byte	0
+	.byte	0
+	.uleb128 0x4
+	.uleb128 0x24
+	.byte	0
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0x3e
+	.uleb128 0xb
+	.uleb128 0x3
+	.uleb128 0xe
+	.byte	0
+	.byte	0
+	.uleb128 0x5
+	.uleb128 0x21
+	.byte	0
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x22
+	.uleb128 0x21
+	.sleb128 0
+	.uleb128 0x2f
+	.uleb128 0xb
+	.byte	0
+	.byte	0
+	.uleb128 0x6
+	.uleb128 0x34
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x1c
+	.uleb128 0x21
+	.sleb128 0
+	.byte	0
+	.byte	0
+	.uleb128 0x7
+	.uleb128 0xf
+	.byte	0
+	.uleb128 0xb
+	.uleb128 0x21
+	.sleb128 8
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x8
+	.uleb128 0x1
+	.byte	0x1
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x9
+	.uleb128 0x18
+	.byte	0
+	.byte	0
+	.byte	0
+	.uleb128 0xa
+	.uleb128 0x1
+	.byte	0x1
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0xb
+	.uleb128 0x34
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x3f
+	.uleb128 0x19
+	.uleb128 0x2
+	.uleb128 0x18
+	.byte	0
+	.byte	0
+	.uleb128 0xc
+	.uleb128 0x2e
+	.byte	0x1
+	.uleb128 0x3f
+	.uleb128 0x19
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x11
+	.uleb128 0x1
+	.uleb128 0x12
+	.uleb128 0x7
+	.uleb128 0x40
+	.uleb128 0x18
+	.uleb128 0x7c
+	.uleb128 0x19
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0xd
+	.uleb128 0x5
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0x21
+	.sleb128 1
+	.uleb128 0x3b
+	.uleb128 0x21
+	.sleb128 14
+	.uleb128 0x39
+	.uleb128 0x21
+	.sleb128 1
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x2
+	.uleb128 0x18
+	.byte	0
+	.byte	0
+	.uleb128 0xe
+	.uleb128 0x11
+	.byte	0x1
+	.uleb128 0x25
+	.uleb128 0xe
+	.uleb128 0x13
+	.uleb128 0xb
+	.uleb128 0x42
+	.uleb128 0xb
+	.uleb128 0x3
+	.uleb128 0x1f
+	.uleb128 0x1b
+	.uleb128 0x1f
+	.uleb128 0x11
+	.uleb128 0x1
+	.uleb128 0x12
+	.uleb128 0x7
+	.uleb128 0x10
+	.uleb128 0x17
+	.byte	0
+	.byte	0
+	.uleb128 0xf
+	.uleb128 0x15
+	.byte	0x1
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x10
+	.uleb128 0xf
+	.byte	0
+	.uleb128 0xb
+	.uleb128 0xb
+	.byte	0
+	.byte	0
+	.uleb128 0x11
+	.uleb128 0x13
+	.byte	0x1
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x12
+	.uleb128 0x34
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.byte	0
+	.section	.debug_aranges,"",@progbits
+	.long	0x2c
+	.value	0x2
+	.long	.Ldebug_info0
+	.byte	0x8
+	.byte	0
+	.value	0
+	.value	0
+	.quad	.Ltext0
+	.quad	.Letext0-.Ltext0
+	.quad	0
+	.quad	0
+	.section	.debug_line,"",@progbits
+.Ldebug_line0:
+	.section	.debug_str,"MS",@progbits,1
+.LASF60:
+	.string	"__implicit_section_7_alter_loc_3.0"
+.LASF29:
+	.string	"digits"
+.LASF43:
+	.string	"_first_time_through.0"
+.LASF47:
+	.string	"_trace_handle.0"
+.LASF17:
+	.string	"capacity"
+.LASF49:
+	.string	"N.73.0"
+.LASF40:
+	.string	"argv"
+.LASF64:
+	.string	"_literal3.3.0"
+.LASF34:
+	.string	"..pssr_retval"
+.LASF44:
+	.string	"_void_star_temp.0"
+.LASF5:
+	.string	"..variables_to_init_71"
+.LASF25:
+	.string	"occurs_upper"
+.LASF51:
+	.string	"T.74.0"
+.LASF50:
+	.string	"_N_data_1.0"
+.LASF6:
+	.string	"..pr_comp_res"
+.LASF52:
+	.string	"_T_data_2.0"
+.LASF63:
+	.string	"_intermediate__literal3_3.0.0"
+.LASF16:
+	.string	"data"
+.LASF45:
+	.string	"_cf_fds_1.0"
+.LASF33:
+	.string	"_literal_a_1"
+.LASF7:
+	.string	"..cbb_hilo_left"
+.LASF13:
+	.string	"..mh_stash"
+.LASF26:
+	.string	"attr"
+.LASF23:
+	.string	"parent"
+.LASF38:
+	.string	"_perform_line_pairs"
+.LASF4:
+	.string	"..accessible_program_pointers_71"
+.LASF11:
+	.string	"..gbv_signp"
+.LASF24:
+	.string	"occurs_lower"
+.LASF31:
+	.string	"encoding"
+.LASF36:
+	.string	"_cobol_entry_point"
+.LASF21:
+	.string	"picture"
+.LASF32:
+	.string	"alphabet"
+.LASF37:
+	.string	"_prog_entry_point_hello"
+.LASF41:
+	.string	"main"
+.LASF18:
+	.string	"allocated"
+.LASF56:
+	.string	"_literal2.2.0"
+.LASF58:
+	.string	"__unnamed_static_variable_1"
+.LASF14:
+	.string	"..mh_litN_berror"
+.LASF55:
+	.string	"_intermediate__literal2_2.0.0"
+.LASF30:
+	.string	"rdigits"
+.LASF15:
+	.string	"..rs_retval"
+.LASF53:
+	.string	"_intermediate__literal1_1.0.0"
+.LASF67:
+	.string	"cblc_field_t"
+.LASF9:
+	.string	"..gbv_pointer"
+.LASF62:
+	.string	"_MAIN-PARA_alter_loc_5.0"
+.LASF28:
+	.string	"level"
+.LASF59:
+	.string	"__implicit_paragraph_6_alter_loc_2.0"
+.LASF20:
+	.string	"name"
+.LASF46:
+	.string	"_cf_cbmc_1.0"
+.LASF35:
+	.string	"cblc_string"
+.LASF3:
+	.string	"..accessible_program_list_71"
+.LASF19:
+	.string	"offset"
+.LASF27:
+	.string	"type"
+.LASF2:
+	.string	"__unknown__"
+.LASF10:
+	.string	"..gbv_val128"
+.LASF39:
+	.string	"argc"
+.LASF12:
+	.string	"..sbpot2_retval"
+.LASF22:
+	.string	"initial"
+.LASF61:
+	.string	"__implicit_paragraph_8_alter_loc_4.0"
+.LASF68:
+	.string	"_perform_exit_address.0"
+.LASF66:
+	.string	"GCC COBOL 16.0.1 20260322 (experimental) [trunk r16-8246-g569ace1fa50] -main=hello.cbl -mtune=generic -march=x86-64 -g -O0"
+.LASF57:
+	.string	"__INITIALIZE_PROGRAM_alter_loc_1.0"
+.LASF8:
+	.string	"..cbb_hilo_right"
+.LASF48:
+	.string	"_trace_indent.0"
+.LASF65:
+	.string	"__stack1conditional_1.0"
+.LASF54:
+	.string	"_literal1.1.0"
+.LASF42:
+	.string	"hello"
+	.section	.debug_line_str,"MS",@progbits,1
+.LASF1:
+	.string	"/w"
+.LASF0:
+	.string	"hello.cbl"
+	.ident	"GCC: (Ubuntu 16-20260322-1ubuntu1.1) 16.0.1 20260322 (experimental) [trunk r16-8246-g569ace1fa50]"
+	.section	.note.GNU-stack,"",@progbits

@@ -1,0 +1,15 @@
+diff --git a/ANSWERS.yaml b/ANSWERS.yaml
+new file mode 100644
+index 0000000..861af0b
+--- /dev/null
++++ b/ANSWERS.yaml
+@@ -0,0 +1,9 @@
++lib_may_depend_on: [copybooks]
++forbidden_in_lib: DISPLAY
++validate_program: LUHNCHK
++interface_copybook: src/copy/LUHNREC.cpy
++mutation_command: make mutation
++mutation_min_score: 0.95
++protected_paths: [.github/workflows/, project.yaml, tools/]
++cardchk_exit_on_error: 2
++property_seed_variable: PROP_SEED

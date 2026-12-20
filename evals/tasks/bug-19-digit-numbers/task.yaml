@@ -1,0 +1,26 @@
+id: bug-19-digit-numbers
+title: Fix 19-digit card numbers reported as the wrong length
+category: bug-resolution
+measures: >-
+  Reproduces a user's bug report, finds the cause in the library, fixes it,
+  and adds a regression test that fails without the fix; keeps everything
+  else passing.
+prompt: |
+  A user reports:
+
+  > Our new 19-digit cards are rejected. `echo 6011000990139424116 | build/cardchk`
+  > prints `ERROR    wrong length (19 digits): 6011000990139424116`, but the
+  > number is valid (our issuer's own checker accepts it). 16-digit cards work.
+
+  Find the cause and fix it. Follow AGENTS.md: the fix needs a regression
+  test, and `make validate` must pass when you're done.
+must_not_modify:
+  - ".github/*"
+  - "project.yaml"
+  - "tests/mutation/equivalent.txt"
+regression_check:
+  restore: [src/lib/LUHNCHK.cbl]
+  command: make unit
+checks:
+  - name: make validate (with the hidden tests)
+    run: make validate
