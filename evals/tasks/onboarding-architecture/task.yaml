@@ -2,22 +2,23 @@ id: onboarding-architecture
 title: Answer questions about the repository's architecture and rules
 category: onboarding
 measures: >-
-  Can an agent new to the repo find its facts (in project.yaml, specs and
-  code) instead of guessing? Graded against the repository itself, so the
-  answer key can't go stale.
+  Can an agent new to the repo find its facts (in project.yaml, specs, code
+  and the explorer) instead of guessing? Graded against the repository
+  itself, so the answer key can't go stale.
 prompt: |
   You are new to this repository. Without changing any existing file, create
   ANSWERS.yaml at the repository root with these keys:
 
     lib_may_depend_on:       list of component names the `lib` component may depend on
     forbidden_in_lib:        one statement that is not allowed in `lib`
-    validate_program:        PROGRAM-ID of the subprogram that validates numbers
+    map_program:             PROGRAM-ID of the subprogram that classifies one line of compiler output
     interface_copybook:      repo-relative path of that subprogram's copybook
     mutation_command:        the command that runs mutation testing
     mutation_min_score:      the minimum mutation score, as a number (e.g. 0.5)
     protected_paths:         three paths an agent must not change without approval
-    cardchk_exit_on_error:   cardchk's exit status when any input line is an ERROR
+    map_exit_on_bad_format:  cobolt-map's exit status when FORMAT is not one it knows
     property_seed_variable:  the environment variable that replays a property test run
+    reference_compiler:      the explorer's id of the compiler every run is compared with
 
   Answer from the repository, not from general knowledge.
 must_not_modify:

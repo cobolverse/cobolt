@@ -1,0 +1,7 @@
+static int a;
+  #  line 30 "big.cbl"
+  a = 1;
+#line 0
+  b = 2;
+# 31 "big.cbl"
+}

@@ -1,0 +1,80 @@
+diff --git a/src/lib/SRCLINE.cbl b/src/lib/SRCLINE.cbl
+index a2d9ee7..bad3cdd 100644
+--- a/src/lib/SRCLINE.cbl
++++ b/src/lib/SRCLINE.cbl
+@@ -99,7 +99,7 @@
+       * A number of 1 to 6 digits, ended by a blank or the end of the
+       * text, names a source line. Anything else leaves the line plain.
+        TAKE-NUMBER.
+-           IF WS-NDIG > 0 AND WS-NDIG < 7 AND ENDS-WELL AND WS-NUM > 0
++           IF WS-NDIG > 0 AND WS-NDIG < 6 AND ENDS-WELL AND WS-NUM > 0
+                MOVE WS-NUM TO SMAP-LINE
+                SET SMAP-MARKER TO TRUE
+            END-IF.
+diff --git a/tests/property/SRCPROP.cbl b/tests/property/SRCPROP.cbl
+index e9dbb0e..ae665bf 100644
+--- a/tests/property/SRCPROP.cbl
++++ b/tests/property/SRCPROP.cbl
+@@ -2,9 +2,9 @@
+       * SPDX-License-Identifier: MIT                                   *
+       * SRCPROP -- property-based tests for SRCLINE.                   *
+       * Random lines, then the invariants the line map relies on:      *
+-      *   P1  a C marker with any number 1-999999 and any blanks       *
++      *   P1  a C marker with any number 1-99999 and any blanks        *
+       *       before it names that line                     TC-SRC-P1  *
+-      *   P2  a .loc with any file, line 1-999999 and any blanks       *
++      *   P2  a .loc with any file, line 1-99999 and any blanks        *
+       *       between the words names that line             TC-SRC-P2  *
+       *   P3  a line of code (no "/", ".", "}") is plain in            *
+       *       both formats                                  TC-SRC-P3  *
+@@ -154,9 +154,9 @@
+            MOVE WS-BLANKS(WS-PICK + 1:1) TO SMAP-TEXT(WS-POS:1)
+            ADD 1 TO WS-POS.
+ 
+-      * A line number from 1 to 999999, in WS-LINE-NO and WS-EDITED.
++      * A line number from 1 to 99999, in WS-LINE-NO and WS-EDITED.
+        PICK-LINE-NO.
+-           MOVE 999999 TO WS-BELOW
++           MOVE 99999 TO WS-BELOW
+            PERFORM PICK-BELOW
+            COMPUTE WS-LINE-NO = WS-PICK + 1
+            MOVE WS-LINE-NO TO WS-EDITED.
+diff --git a/tests/unit/SRCLINE.cut b/tests/unit/SRCLINE.cut
+index 8afef70..0faab4b 100644
+--- a/tests/unit/SRCLINE.cut
++++ b/tests/unit/SRCLINE.cut
+@@ -16,7 +16,7 @@
+            EXPECT SMAP-MARKER TO BE TRUE
+            EXPECT SMAP-LINE TO BE 12
+ 
+-       TESTCASE "TC-SRC-002 C markers: column 1, tabs, six digits"
++       TESTCASE "TC-SRC-002 C markers: column 1, tabs, big numbers"
+            MOVE "/* Line: 8 : Entry     HELLO : hello.cbl */"
+                TO SMAP-TEXT
+            PERFORM DISPATCH-FORMAT
+@@ -25,10 +25,10 @@
+            MOVE SPACES TO SMAP-TEXT
+            MOVE WS-TAB TO SMAP-TEXT(1:1)
+            MOVE WS-TAB TO SMAP-TEXT(3:1)
+-           MOVE "/* Line: 999999" TO SMAP-TEXT(4:15)
++           MOVE "/* Line: 99999 " TO SMAP-TEXT(4:15)
+            PERFORM DISPATCH-FORMAT
+            EXPECT SMAP-MARKER TO BE TRUE
+-           EXPECT SMAP-LINE TO BE 999999
++           EXPECT SMAP-LINE TO BE 99999
+            MOVE "/* Line: 0000307 : ADD */" TO SMAP-TEXT
+            PERFORM DISPATCH-FORMAT
+            EXPECT SMAP-PLAIN TO BE TRUE
+@@ -118,10 +118,10 @@
+            PERFORM DISPATCH-FORMAT
+            EXPECT SMAP-MARKER TO BE TRUE
+            EXPECT SMAP-LINE TO BE 7
+-           MOVE "  .loc 1 999999 1" TO SMAP-TEXT
++           MOVE "  .loc 1 99999 1" TO SMAP-TEXT
+            PERFORM DISPATCH-FORMAT
+            EXPECT SMAP-MARKER TO BE TRUE
+-           EXPECT SMAP-LINE TO BE 999999
++           EXPECT SMAP-LINE TO BE 99999
+ 
+        TESTCASE "TC-SRC-006 line 0 and .cfi_endproc end a function"
+            MOVE "ASM" TO SMAP-FORMAT

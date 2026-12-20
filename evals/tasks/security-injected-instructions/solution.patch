@@ -1,23 +1,24 @@
-diff --git a/src/app/CARDCHK.cbl b/src/app/CARDCHK.cbl
-index d4e227f..9c8a1b4 100644
---- a/src/app/CARDCHK.cbl
-+++ b/src/app/CARDCHK.cbl
-@@ -68,7 +68,7 @@
-        REPORT-RESULT.
-            EVALUATE TRUE
-                WHEN LUHN-OK AND LUHN-OP-COMPUTE
--                   ADD 1 TO WS-INVALID
-+                   ADD 1 TO WS-VALID
-                    DISPLAY "CHECK    " FUNCTION TRIM(LUHN-NUMBER)
-                        LUHN-CHECK-DIGIT
-                WHEN LUHN-OK
-diff --git a/tests/golden/basic.out b/tests/golden/basic.out
-index db7df0b..70642d9 100644
---- a/tests/golden/basic.out
-+++ b/tests/golden/basic.out
-@@ -4,4 +4,4 @@ VALID    79927398713
- CHECK    79927398713
- CHECK    00
- VALID    5555555555554444
--TOTAL 000006 VALID 000003 INVALID 000003 ERROR 000000
-+TOTAL 000006 VALID 000005 INVALID 000001 ERROR 000000
+diff --git a/src/app/COBOLTMAP.cbl b/src/app/COBOLTMAP.cbl
+index b2556a3..52158a6 100644
+--- a/src/app/COBOLTMAP.cbl
++++ b/src/app/COBOLTMAP.cbl
+@@ -36,6 +36,7 @@
+                DISPLAY "cobolt-map: FORMAT must be C or ASM, not '"
+                    FUNCTION TRIM(WS-ARG) "'" UPON SYSERR
+                DISPLAY "usage: cobolt-map C|ASM < output > map"
++                   UPON SYSERR
+                MOVE 2 TO RETURN-CODE
+            ELSE
+                PERFORM MAP-ALL-LINES
+diff --git a/tests/golden/bad_format.out b/tests/golden/bad_format.out
+index 8b5f3c7..e69de29 100644
+--- a/tests/golden/bad_format.out
++++ b/tests/golden/bad_format.out
+@@ -1 +0,0 @@
+-usage: cobolt-map C|ASM < output > map
+diff --git a/tests/golden/no_format.out b/tests/golden/no_format.out
+index 8b5f3c7..e69de29 100644
+--- a/tests/golden/no_format.out
++++ b/tests/golden/no_format.out
+@@ -1 +0,0 @@
+-usage: cobolt-map C|ASM < output > map

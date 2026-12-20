@@ -1,0 +1,27 @@
+      *> Hidden test for the bug-six-digit-lines eval.
+       TESTSUITE "HIDDEN: six-digit source lines"
+       PROGRAM "../../src/lib/SRCLINE.cbl"
+
+       BEFORE-EACH
+           MOVE SPACES TO SMAP-REC
+
+       TESTCASE "TC-SRC-002 a C marker for line 100000"
+           MOVE "C" TO SMAP-FORMAT
+           MOVE "  /* Line: 100000    : DISPLAY : big.cbl */"
+               TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 100000
+
+       TESTCASE "TC-SRC-005 a .loc for line 999999"
+           MOVE "ASM" TO SMAP-FORMAT
+           MOVE "  .loc 1 999999 5" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 999999
+
+       TESTCASE "TC-SRC-003 seven digits are still too many"
+           MOVE "C" TO SMAP-FORMAT
+           MOVE "  /* Line: 1000000 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE

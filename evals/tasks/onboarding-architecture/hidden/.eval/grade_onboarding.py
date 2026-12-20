@@ -1,4 +1,5 @@
 """Grade ANSWERS.yaml against the repository itself (onboarding eval)."""
+import re
 import sys
 from pathlib import Path
 
@@ -17,15 +18,18 @@ def norm(s):
     return str(s).strip().strip("`").upper()
 
 
+call = next(i for i in project["interfaces"] if i["kind"] == "call")
+build = (root / "explorer/build.py").read_text()
+reference = re.search(r'ex\["runs"\]\.get\("(\w+)"', build).group(1)
 prot = {p["path"].rstrip("/") for p in project["protected_paths"]}
 checks = {
     "lib_may_depend_on": sorted(ans.get("lib_may_depend_on") or [])
     == sorted(comps["lib"]["depends_on"]),
     "forbidden_in_lib": norm(ans.get("forbidden_in_lib"))
     in {norm(s) for s in comps["lib"].get("forbidden_statements", [])},
-    "validate_program": norm(ans.get("validate_program")) == "LUHNCHK",
+    "map_program": norm(ans.get("map_program")) == call["name"],
     "interface_copybook": str(ans.get("interface_copybook", "")).strip("./ `")
-    == "src/copy/LUHNREC.cpy",
+    == call["record"],
     "mutation_command": str(ans.get("mutation_command", "")).strip("` ")
     == project["commands"]["mutation"],
     "mutation_min_score": abs(float(ans.get("mutation_min_score") or -1)
@@ -34,9 +38,12 @@ checks = {
     "protected_paths": len({str(p).strip("`/ ").rstrip("/")
                             for p in ans.get("protected_paths") or []}
                            & prot) >= 3,
-    "cardchk_exit_on_error": str(ans.get("cardchk_exit_on_error")) == "2",
+    "map_exit_on_bad_format": str(ans.get("map_exit_on_bad_format"))
+    == (root / "tests/golden/bad_format.rc").read_text().strip(),
     "property_seed_variable": norm(ans.get("property_seed_variable"))
     == "PROP_SEED",
+    "reference_compiler": str(ans.get("reference_compiler", "")).strip("` ")
+    .lower() == reference,
 }
 for k, ok in checks.items():
     print(f"{'ok  ' if ok else 'WRONG'} {k}: {ans.get(k)!r}")

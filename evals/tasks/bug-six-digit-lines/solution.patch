@@ -1,0 +1,29 @@
+diff --git a/src/lib/SRCLINE.cbl b/src/lib/SRCLINE.cbl
+index bad3cdd..a2d9ee7 100644
+--- a/src/lib/SRCLINE.cbl
++++ b/src/lib/SRCLINE.cbl
+@@ -99,7 +99,7 @@
+       * A number of 1 to 6 digits, ended by a blank or the end of the
+       * text, names a source line. Anything else leaves the line plain.
+        TAKE-NUMBER.
+-           IF WS-NDIG > 0 AND WS-NDIG < 6 AND ENDS-WELL AND WS-NUM > 0
++           IF WS-NDIG > 0 AND WS-NDIG < 7 AND ENDS-WELL AND WS-NUM > 0
+                MOVE WS-NUM TO SMAP-LINE
+                SET SMAP-MARKER TO TRUE
+            END-IF.
+diff --git a/tests/unit/SRCLINE.cut b/tests/unit/SRCLINE.cut
+index 0faab4b..63711f8 100644
+--- a/tests/unit/SRCLINE.cut
++++ b/tests/unit/SRCLINE.cut
+@@ -33,6 +33,11 @@
+            PERFORM DISPATCH-FORMAT
+            EXPECT SMAP-PLAIN TO BE TRUE
+            EXPECT SMAP-LINE TO BE 0
++      *>   Six digits: programs reach line 100000 and beyond.
++           MOVE "/* Line: 123456 : ADD */" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-MARKER TO BE TRUE
++           EXPECT SMAP-LINE TO BE 123456
+            MOVE "/* Line: 042 : ADD */" TO SMAP-TEXT
+            PERFORM DISPATCH-FORMAT
+            EXPECT SMAP-MARKER TO BE TRUE
