@@ -57,10 +57,10 @@ index aba24bb..6f8fdce 100644
  bad_format: TC-MAP-005
  no_format: TC-MAP-005
 diff --git a/tests/unit/SRCLINE.cut b/tests/unit/SRCLINE.cut
-index 2fde23f..8afef70 100644
+index f0abd0d..d7ffeab 100644
 --- a/tests/unit/SRCLINE.cut
 +++ b/tests/unit/SRCLINE.cut
-@@ -123,6 +123,76 @@
+@@ -126,6 +126,76 @@
             EXPECT SMAP-MARKER TO BE TRUE
             EXPECT SMAP-LINE TO BE 999999
  
@@ -77,7 +77,7 @@ index 2fde23f..8afef70 100644
 +           PERFORM DISPATCH-FORMAT
 +           EXPECT SMAP-END TO BE TRUE
 +           MOVE ".cfi_endproc # done" TO SMAP-TEXT
-+           MOVE WS-TAB TO SMAP-TEXT(13:1)
++           MOVE LOW-VALUE TO SMAP-TEXT(13:1)
 +           PERFORM DISPATCH-FORMAT
 +           EXPECT SMAP-END TO BE TRUE
 +
@@ -137,7 +137,7 @@ index 2fde23f..8afef70 100644
         TESTCASE "TC-SRC-008 an unknown format is BAD-FORMAT"
             MOVE "RUST" TO SMAP-FORMAT
             MOVE "/* Line: 12 : ADD */" TO SMAP-TEXT
-@@ -175,3 +245,31 @@
+@@ -178,3 +248,31 @@
             PERFORM DISPATCH-FORMAT
             EXPECT SMAP-PLAIN TO BE TRUE
  

@@ -1,8 +1,8 @@
 diff --git a/src/lib/SRCLINE.cbl b/src/lib/SRCLINE.cbl
-index a2d9ee7..bad3cdd 100644
+index b5ef286..78ae201 100644
 --- a/src/lib/SRCLINE.cbl
 +++ b/src/lib/SRCLINE.cbl
-@@ -99,7 +99,7 @@
+@@ -98,7 +98,7 @@
        * A number of 1 to 6 digits, ended by a blank or the end of the
        * text, names a source line. Anything else leaves the line plain.
         TAKE-NUMBER.
@@ -40,22 +40,22 @@ index e9dbb0e..ae665bf 100644
             COMPUTE WS-LINE-NO = WS-PICK + 1
             MOVE WS-LINE-NO TO WS-EDITED.
 diff --git a/tests/unit/SRCLINE.cut b/tests/unit/SRCLINE.cut
-index 8afef70..0faab4b 100644
+index d7ffeab..9a2080a 100644
 --- a/tests/unit/SRCLINE.cut
 +++ b/tests/unit/SRCLINE.cut
-@@ -16,7 +16,7 @@
+@@ -19,7 +19,7 @@
             EXPECT SMAP-MARKER TO BE TRUE
             EXPECT SMAP-LINE TO BE 12
  
--       TESTCASE "TC-SRC-002 C markers: column 1, tabs, six digits"
-+       TESTCASE "TC-SRC-002 C markers: column 1, tabs, big numbers"
+-       TESTCASE "TC-SRC-002 C markers: column 1, controls, 6 digits"
++       TESTCASE "TC-SRC-002 C markers: column 1, controls, big numbers"
             MOVE "/* Line: 8 : Entry     HELLO : hello.cbl */"
                 TO SMAP-TEXT
             PERFORM DISPATCH-FORMAT
-@@ -25,10 +25,10 @@
+@@ -28,10 +28,10 @@
             MOVE SPACES TO SMAP-TEXT
-            MOVE WS-TAB TO SMAP-TEXT(1:1)
-            MOVE WS-TAB TO SMAP-TEXT(3:1)
+            MOVE LOW-VALUE TO SMAP-TEXT(1:1)
+            MOVE LOW-VALUE TO SMAP-TEXT(3:1)
 -           MOVE "/* Line: 999999" TO SMAP-TEXT(4:15)
 +           MOVE "/* Line: 99999 " TO SMAP-TEXT(4:15)
             PERFORM DISPATCH-FORMAT
@@ -65,7 +65,7 @@ index 8afef70..0faab4b 100644
             MOVE "/* Line: 0000307 : ADD */" TO SMAP-TEXT
             PERFORM DISPATCH-FORMAT
             EXPECT SMAP-PLAIN TO BE TRUE
-@@ -118,10 +118,10 @@
+@@ -121,10 +121,10 @@
             PERFORM DISPATCH-FORMAT
             EXPECT SMAP-MARKER TO BE TRUE
             EXPECT SMAP-LINE TO BE 7
