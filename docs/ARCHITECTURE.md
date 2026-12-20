@@ -8,8 +8,8 @@ explains it.
 
 ```mermaid
 graph TD
-    app["app<br/>src/app: CARDCHK"] --> lib["lib<br/>src/lib: LUHNCHK"]
-    app --> copybooks["copybooks<br/>src/copy: LUHNREC"]
+    app["app<br/>src/app: COBOLTMAP"] --> lib["lib<br/>src/lib: SRCLINE"]
+    app --> copybooks["copybooks<br/>src/copy: SMAPREC"]
     lib --> copybooks
     tests["tests"] --> lib
     tests --> app
@@ -38,11 +38,26 @@ literals, and records each `COPY name` (an edge to the component owning
 ## Data flow
 
 ```text
-stdin --> CARDCHK (app) --LUHN-REC--> LUHNCHK (lib) --LUHN-REC--> CARDCHK --> stdout
+stdin (generated C or assembly)
+  --> COBOLTMAP (app) --SMAP-REC, one line--> SRCLINE (lib) --status, line-->
+  --> COBOLTMAP keeps the current line --> stdout (one number per line)
 ```
 
-`LUHN-REC` (`src/copy/LUHNREC.cpy`) is the only interface between them: an op
-code and a number in, a status, a digit count and a check digit out.
+`SMAP-REC` (`src/copy/SMAPREC.cpy`) is the only interface between them: a
+format and a line of text in, a status and a source line out. SRCLINE keeps
+no state; COBOLTMAP carries "the last marker" from line to line.
+
+The explorer sits outside the COBOL components:
+
+```text
+explorer/examples/*.cbl --> explorer/build.py --> cobc -C, gcobol -S, cobol2rust, ourobol
+                                 |                     (generated text, runs)
+                                 +--> build/cobolt-map (line maps)
+                                 +--> build/site/data/explorer.json --> site/app.js (the page)
+```
+
+`explorer/build.py` is Python because it drives other programs; everything
+that reads a COBOL compiler's output is the COBOL above.
 
 ## Why this shape
 

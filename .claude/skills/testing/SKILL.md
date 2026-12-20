@@ -20,14 +20,14 @@ ran; `make mutation` shows whether any test would notice it being wrong.
 ## Read first
 
 - The spec's `TEST-CASES.md` and `SPEC.md`.
-- `tests/unit/LUHNCHK.cut` (the house style) and `docs/TESTING.md`.
+- `tests/unit/SRCLINE.cut` (the house style) and `docs/TESTING.md`.
 
 ## Procedure
 
 1. **One test per spec case.** Title it with the ID:
-   `TESTCASE "TC-LUHN-014 what it checks"`. Put cases in `BEFORE-EACH`-reset state.
+   `TESTCASE "TC-SRC-012 what it checks"`. Put cases in `BEFORE-EACH`-reset state.
 2. **Assert exact values**, every output field the case is about:
-   `EXPECT LUHN-CHECK-DIGIT TO BE 3`, `EXPECT LUHN-DIGITS TO BE 16`, not just
+   `EXPECT SMAP-LINE TO BE 12`, `EXPECT SMAP-MARKER TO BE TRUE`, not just
    the status.
 3. **Boundaries both sides**: the last valid and first invalid length, the
    first and last column, 0 and 9, empty input.

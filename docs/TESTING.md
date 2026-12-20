@@ -1,15 +1,16 @@
 # Testing
 
-Four kinds of tests, plus a check that the tests are any good.
+Five kinds of tests, plus a check that the tests are any good.
 
 | Kind | Where | Runs with | Proves |
 |---|---|---|---|
 | Unit | `tests/unit/*.cut` | `make unit` (cutlass) | each paragraph does what its spec case says |
 | Property | `tests/property/` | `make property` | invariants hold over thousands of random inputs |
 | Golden | `tests/golden/` | `make golden` | the program's exact output and exit status |
+| Explorer | `tests/explorer/` | `make explorer` | the explorer's build runs compilers, maps and compares correctly |
 | Mutation | `src/lib/` | `make mutation` | the tests above fail when the code is wrong |
 
-`make test` runs the first three; CI also runs mutation and coverage.
+`make test` runs the first four; CI also runs mutation and coverage.
 
 ## Unit tests (cutlass)
 
@@ -18,11 +19,12 @@ the program under test, so a test can `MOVE` into its data and `PERFORM` its
 paragraphs directly:
 
 ```cobol
-       TESTCASE "TC-LUHN-005 compute the check digit"
-           MOVE "COMPUTE" TO LUHN-OP
-           MOVE "7992739871" TO LUHN-NUMBER
-           PERFORM DISPATCH-OP
-           EXPECT LUHN-CHECK-DIGIT TO BE 3
+       TESTCASE "TC-SRC-005 an assembly .loc names its line"
+           MOVE "ASM" TO SMAP-FORMAT
+           MOVE "  .loc 1 12 5" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 12
 ```
 
 Test titles start with the spec case ID. Tests build with `cobc -debug`, so an
@@ -31,15 +33,19 @@ neighbour's bytes. Results: `build/test-results/unit.xml` (JUnit).
 
 ## Property tests
 
-`tests/property/LUHNPROP.cbl` generates random payloads with a seeded LCG and
-checks four properties (spec cases `TC-LUHN-P1` to `P4`). 5,000 cases by
+`tests/property/SRCPROP.cbl` generates random marker lines and lines of code
+with a seeded LCG and checks three properties (spec cases `TC-SRC-P1` to
+`P3`). Every `tests/property/*.cbl` is a main program linked with `src/lib/`. 5,000 cases by
 default; a failure prints `PROP_SEED`, and
 `PROP_SEED=1234 PROP_CASES=1 make property` replays it.
 
 ## Golden tests
 
-`NAME.in` goes to `build/cardchk` on stdin, in an empty directory; stdout must
-equal `NAME.out` byte for byte and the exit status `NAME.rc`.
+`NAME.in` goes to `build/cobolt-map` on stdin, with the arguments in
+`NAME.args` (one line), in an empty directory; stdout must equal `NAME.out`
+byte for byte and the exit status `NAME.rc`. `c_cobc_hello` and
+`asm_gcobol_hello` are real GnuCOBOL 3.2 and gcobol 16 output: regenerate
+them (and check the maps by eye) when those compilers change.
 `tests/golden/cases.txt` lists which spec cases each proves.
 
 ## Mutation testing

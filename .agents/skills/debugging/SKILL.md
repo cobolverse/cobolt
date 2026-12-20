@@ -22,7 +22,7 @@ abend (`libcob: error: ...`).
 ## Procedure
 
 1. **Reproduce.** Get the smallest input that shows it:
-   `echo "4539148803436467" | build/cardchk`, or the seed from a property
+   `build/cobolt-map C < prog.c`, or the seed from a property
    failure: `PROP_SEED=1234 make property`.
 2. **Decide what's right** from the spec, not from the code. If the spec is
    silent, stop and ask the person.

@@ -17,7 +17,7 @@ Each spec is four files:
 |---|---|---|
 | `SPEC.md` | What and why: behaviour, inputs, outputs, errors, non-goals | architect |
 | `DESIGN.md` | How: components touched, interfaces, alternatives rejected | architect |
-| `TEST-CASES.md` | The cases that prove it, each with an ID like `TC-LUHN-001` | architect, tester |
+| `TEST-CASES.md` | The cases that prove it, each with an ID like `TC-SRC-001` | architect, tester |
 | `IMPLEMENTATION.md` | What was built, where, and what's left | developer |
 
 ## The workflow

@@ -25,7 +25,7 @@ still comes from the system package manager.
 ## The loop
 
 ```sh
-make build                    # build/cardchk
+make build                    # build/cobolt-map
 make unit                     # fast: the cutlass suites
 make test                     # all suites
 make validate                 # before every push
@@ -38,7 +38,7 @@ pre-commit install            # optional: format and lint on every commit
 ## Running the program
 
 ```sh
-printf '4539148803436467\n+ 7992739871\n' | build/cardchk
+cobc -C prog.cbl && build/cobolt-map C < prog.c | paste - prog.c | less
 ```
 
 ## Debugging

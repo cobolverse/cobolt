@@ -7,7 +7,7 @@ body:
     attributes:
       label: How to reproduce
       description: The smallest input and command that shows it.
-      placeholder: echo 4539148803436467 | build/cardchk
+      placeholder: cobc -C prog.cbl && build/cobolt-map C < prog.c
     validations: { required: true }
   - type: textarea
     id: expected

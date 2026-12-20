@@ -42,9 +42,9 @@ The spec the change implements, `AGENTS.md` (rules), `project.yaml`
 ## Output
 
 ```text
-BLOCKING  src/lib/LUHNCHK.cbl:63  WS-LEN is PIC 9, so 10+ digits wrap to 0.
-          Repro: VALIDATE "4539148803436467" -> BAD-LENGTH. Expected OK (TC-LUHN-001).
-NIT       tests/unit/LUHNCHK.cut:40  title lacks its TC- ID.
+BLOCKING  src/lib/SRCLINE.cbl:102  WS-NDIG < 6 refuses six-digit lines.
+          Repro: C "/* Line: 123456 :" -> PLAIN. Expected MARKER 123456 (TC-SRC-002).
+NIT       tests/unit/SRCLINE.cut:40  title lacks its TC- ID.
 ```
 
 Most serious first; each with `file:line`, what, why, how to confirm. If you

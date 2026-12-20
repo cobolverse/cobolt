@@ -3,7 +3,7 @@
 useDefault = true
 
 [allowlist]
-description = "Luhn test numbers are not secrets"
+description = "test numbers are not secrets"
 paths = [
   '''tests/golden/.*''',
   '''evals/tasks/.*''',

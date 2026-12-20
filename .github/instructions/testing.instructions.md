@@ -6,7 +6,7 @@ applyTo: "tests/**"
 
 - Unit tests are cutlass suites (`tests/unit/*.cut`): `TESTCASE "TC-XXX-nnn ..."`,
   `EXPECT`, `BEFORE-EACH`. Tests can `PERFORM` the program's paragraphs.
-- Name the spec case in the test title (`TC-LUHN-007 ...`). `make check-specs`
+- Name the spec case in the test title (`TC-SRC-007 ...`). `make check-specs`
   fails if a case in an implemented spec has no test, or a test names a case
   no spec defines.
 - A test is good when it kills mutants: run `make mutation` and read the

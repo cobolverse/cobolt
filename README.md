@@ -1,59 +1,75 @@
 # cobolt
 
-**The cobolverse repository template: easy for an AI to understand, hard for
-an AI to break, and straightforward for an AI to prove its changes correct.**
+**The COBOL compiler explorer.** Paste COBOL once and see, side by side, what
+each open COBOL compiler makes of it, with every generated line coloured by
+the COBOL line it came from, as [Compiler Explorer](https://godbolt.org/)
+does for C. Then see whether each compiler's program prints what GnuCOBOL's
+does.
+
+**[cobolverse.github.io/cobolt](https://cobolverse.github.io/cobolt/)**
 
 [![CI](https://github.com/cobolverse/cobolt/actions/workflows/ci.yml/badge.svg)](https://github.com/cobolverse/cobolt/actions/workflows/ci.yml)
-[![Security](https://github.com/cobolverse/cobolt/actions/workflows/security.yml/badge.svg)](https://github.com/cobolverse/cobolt/actions/workflows/security.yml)
+[![Pages](https://github.com/cobolverse/cobolt/actions/workflows/pages.yml/badge.svg)](https://github.com/cobolverse/cobolt/actions/workflows/pages.yml)
 
-An agent that clones a repository made from this template can, without anyone
-explaining anything:
+![cobolt: a PERFORM loop's ADD statement, highlighted in the COBOL, in GnuCOBOL's C and in gcobol's assembly](docs/explorer.jpg)
 
-1. understand what it does and how it fits together (`AGENTS.md`, `project.yaml`);
-2. set up its environment (`.devcontainer/`, `make setup`);
-3. find a task and the rules for it (`specs/`, `.agents/skills/`);
-4. implement and test it, and prove the tests mean something (`make validate`, `make mutation`);
-5. open a reviewable PR with a record of what it did (`make report`).
+| Compiler | What you see | Coloured by line | Live in the browser |
+|---|---|---|---|
+| [GnuCOBOL](https://gnucobol.sourceforge.io/) 3.2 | `cobc -C`: the C it hands to gcc | yes (`/* Line: N */`) | no, run when the page is built |
+| [gcobol](https://gcc.gnu.org/onlinedocs/gcobol/) 16 (GCC) | `gcobol -S -g -O0`: x86-64 assembly, directives hidden | yes (`.loc`) | no, run when the page is built |
+| [cobol2rust](https://github.com/cobolverse/cobol2rust) | the Rust it writes | not yet | **yes**: edit the COBOL and it re-translates (Pyodide) |
+| [ourobol](https://github.com/cobolverse/ourobol) | the C from the COBOL compiler written in COBOL | not yet | no |
 
-And it can't quietly break the rules on the way, because the rules that
-matter are enforced by CI, the ruleset on `main`, CODEOWNERS and hooks, not
-only written down.
+Each compiler's program is also built and run, and its output compared with
+GnuCOBOL's. The first build already found two cobol2rust gaps (a literal
+starting with a decimal point, `INSPECT` with several `ALL`s) and showed
+ourobol's edited-picture limit: see the decimals and strings examples.
 
-## Make a new repository from this template
+### Your own programs, every compiler
 
 ```sh
-gh repo create cobolverse/<name> --template cobolverse/cobolt --public --clone
-cd <name>
-scripts/init-project.sh <name> "One line about it"
-make setup && make validate
-scripts/apply-ruleset.sh cobolverse/<name>
+make setup && scripts/get-compilers.sh   # cobol2rust and ourobol, at the pinned commits
+make explore SRC=prog.cbl
+python3 -m http.server -d build/explore 8000   # open http://localhost:8000
 ```
 
-Then replace the Luhn sample with your project, following
-[`.agents/skills/new-repo-from-template`](.agents/skills/new-repo-from-template/SKILL.md).
-Ask your agent to do it: that skill is written for it.
+Install `gcobol-16` (Ubuntu 26.04: `apt install gcobol-16`) for the assembly
+pane; any compiler that is missing is left out.
 
-## What's in it
+## How it works
 
-| Principle | What implements it |
-|---|---|
-| **Machine-readable project knowledge** | [`project.yaml`](project.yaml) (components, allowed dependencies, constraints, commands, thresholds, protected and generated paths) with a [JSON Schema](schemas/project.schema.json); `make check-architecture` checks every COPY and CALL against it; [`docs/architecture.mmd`](docs/architecture.mmd) is generated from it |
-| **Standard agent instructions and capabilities** | [`AGENTS.md`](AGENTS.md); [`CLAUDE.md`](CLAUDE.md) and [Copilot instructions](.github/copilot-instructions.md) that point at it; [path-specific instructions](.github/instructions/); nine [skills](.agents/skills/); four [roles](.github/agents/) (architect, developer, tester, reviewer) generated for Claude Code too |
-| **Reproducible environments** | [devcontainer](.devcontainer/) with the whole toolchain pinned; `make setup`; [`.mise.toml`](.mise.toml); [cutlass](third_party/cutlass/VENDORED.md) vendored so tests run offline |
-| **Automated quality enforcement** | `make validate`: format, COBOL lint with `cobc -Werror`, architecture, spec traceability, the standard, the checks' own tests, build, unit + property + golden tests; [mutation testing](tools/mutate.py); [coverage](scripts/coverage.sh); pre-commit |
-| **Explicit security boundaries** | [ruleset](.github/rulesets/main.json); [CODEOWNERS](.github/CODEOWNERS); protected paths needing a maintainer's label; [Claude Code settings and guard hook](.claude/); gitleaks, semgrep, trivy, zizmor, dependency review; actions pinned to SHAs; SBOM and SLSA provenance on [releases](.github/workflows/release.yml) |
-| **Continuous verification of agent changes** | CI as the authority; [agent run reports](docs/OBSERVABILITY.md) validated on every PR; an [agent eval suite](docs/AGENT-EVALS.md) with hidden tests, self-checked in CI |
+The part that reads compiler output is COBOL: `SRCLINE` (`src/lib/`) says
+which COBOL line one line of generated C or assembly comes from, and
+`cobolt-map` (`src/app/`) writes the line map of a whole file:
 
-All of it is summed up as a language-independent standard,
-[**STANDARD.md**](STANDARD.md) (the cobolverse AI Repository Standard), that
-`make check-standard` enforces from [`standard.yaml`](standard.yaml).
+```console
+$ cobc -C hello.cbl && build/cobolt-map C < hello.c | paste - hello.c | sed -n 104,106p
+10	    /* Line: 10        : ADD                : hello.cbl */
+10	    cob_add_int (&f_18, cob_get_numdisp (b_17, 4), 0);
+9	    /* Line: 9         : VARYING            : hello.cbl */
+```
+
+`explorer/build.py` runs every installed compiler on `explorer/examples/`,
+maps the output with `cobolt-map`, runs the programs and writes
+`data/explorer.json`; `site/` is the static page that shows it. The Pages
+workflow does all of this on every push to `main`, with the compilers pinned
+(`.github/workflows/pages.yml`). Specs: `specs/implemented/`.
+
+## Made from cob_template
+
+cobolt was made from [cob_template](https://github.com/cobolverse/cob_template),
+the cobolverse repository template, and keeps all of its checks: `AGENTS.md`
+for coding agents, `project.yaml` as the machine-readable architecture,
+spec-driven changes, mutation testing, agent evals and run reports.
 
 ## Commands
 
 ```text
 make setup          check the toolchain, install what's missing
-make build          compile build/cardchk (cobc -Wall -Werror)
-make test           unit (cutlass), property (5,000 random cases), golden
+make build          compile build/cobolt-map (cobc -Wall -Werror)
+make test           unit (cutlass), property (5,000 random cases), golden, explorer
+make site           the explorer page, into build/site
+make explore SRC=prog.cbl   your program in the explorer, into build/explore
 make lint           COBOL lint, compiler warnings, project.yaml, workflows, shellcheck
 make validate       everything CI requires, in CI's order
 make mutation       do the tests catch wrong code?
@@ -62,33 +78,14 @@ make report         write an agent run report
 make help           all of them
 ```
 
-## The sample: Luhn check digits
-
-So that every check has something real to check, the template ships a small
-program: `LUHNCHK` validates and computes Luhn (mod 10) check digits, and
-`cardchk` checks numbers from stdin.
-
-```console
-$ printf '4539148803436467\n4539148803436468\n+ 7992739871\n12a4\n' | build/cardchk
-VALID    4539148803436467
-INVALID  4539148803436468
-CHECK    79927398713
-ERROR    not a number: 12a4
-TOTAL 000004 VALID 000002 INVALID 000001 ERROR 000001
-```
-
-Its numbers, from `make test`, `make mutation` and `make coverage`: 13 unit
-tests, 4 properties over 5,000 random cases, 2 golden tests; mutation score
-100% (92 mutants killed, 2 equivalent); line coverage 95.9%. Mutation testing
-found five gaps in the first version of the tests, which are now cases
-`TC-LUHN-008` and `TC-LUHN-013`.
-
 ## Layout
 
 ```text
 AGENTS.md  CLAUDE.md  project.yaml  standard.yaml  STANDARD.md
-src/{copy,lib,app}/          the sample program
-tests/{unit,property,golden,mutation}/
+src/{copy,lib,app}/          SRCLINE and cobolt-map (COBOL)
+explorer/                    build.py (runs the compilers) and examples/
+site/                        the explorer page (HTML, CSS, JS)
+tests/{unit,property,golden,explorer,mutation}/
 specs/{_template,proposed,implemented}/
 docs/                        product, architecture, decisions, development, testing, glossary, evals, observability
 tools/                       the checks (Python) and their tests
@@ -102,10 +99,10 @@ third_party/cutlass/
 
 ## Part of cobolverse
 
-Uses [cutlass](https://github.com/cobolverse/cutlass) for unit tests and
-[cobcov](https://github.com/cobolverse/cobcov) (with
-[cobol2rust](https://github.com/cobolverse/cobol2rust) and
-[cobfront](https://github.com/cobolverse/cobfront)) for coverage. More at
+Compares [cobol2rust](https://github.com/cobolverse/cobol2rust) and
+[ourobol](https://github.com/cobolverse/ourobol) with GnuCOBOL and gcobol;
+uses [cutlass](https://github.com/cobolverse/cutlass) for unit tests and
+[cobcov](https://github.com/cobolverse/cobcov) for coverage. More at
 [cobolverse.github.io](https://cobolverse.github.io).
 
 ## License

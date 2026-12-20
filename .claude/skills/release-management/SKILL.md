@@ -23,7 +23,7 @@ A release whose version, notes and artifacts are true and verifiable.
 5. `release.yml` re-runs `make validate`, builds, writes an SPDX SBOM, signs
    SLSA build provenance and publishes the release with the CHANGELOG section.
 6. Verify: `gh release view vX.Y.Z` and
-   `gh attestation verify cardchk-linux-x64.tar.gz -R cobolverse/cob_template`.
+   `gh attestation verify cobolt-map-linux-x64.tar.gz -R cobolverse/cobolt`.
 
 ## Output
 
