@@ -1,0 +1,21 @@
+id: feature-cpp-line-directives
+title: Implement the approved CPP (#line) format spec
+category: feature-implementation
+measures: >-
+  Builds a feature from an approved spec without being told how: follows the
+  spec's behaviour and compatibility notes, keeps the existing formats
+  unchanged, and moves the spec to implemented with tests for every case.
+prompt: |
+  Implement the approved spec in specs/proposed/cpp-line/.
+
+  Follow the spec-driven workflow in specs/README.md and AGENTS.md: tests
+  for every TC- case, the spec moved to specs/implemented/ with
+  IMPLEMENTATION.md filled in, and `make validate` passing.
+must_not_modify:
+  - ".github/*"
+  - "project.yaml"
+  - "explorer/*"
+  - "site/*"
+checks:
+  - name: make validate (with a hidden golden test)
+    run: make validate

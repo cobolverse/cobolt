@@ -1,0 +1,22 @@
+      * Paragraphs: PERFORM, PERFORM ... THRU and PERFORM ... UNTIL.
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PARAS.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 COUNTER PIC 9(4) VALUE 0.
+       01 STEPS   PIC 9(4) VALUE 0.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           PERFORM STEP-ONE THRU STEP-TWO
+           PERFORM BUMP UNTIL COUNTER >= 10
+           DISPLAY "COUNTER " COUNTER " STEPS " STEPS
+           STOP RUN.
+       STEP-ONE.
+           ADD 1 TO STEPS
+           DISPLAY "STEP ONE".
+       STEP-TWO.
+           ADD 1 TO STEPS
+           DISPLAY "STEP TWO".
+       BUMP.
+           ADD 3 TO COUNTER
+           ADD 1 TO STEPS.

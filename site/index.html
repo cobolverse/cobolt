@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cobolt: the COBOL compiler explorer</title>
+<meta name="description" content="Paste COBOL and see what GnuCOBOL, gcobol, cobol2rust and ourobol make of it, side by side, line by line.">
+<meta property="og:title" content="cobolt: the COBOL compiler explorer">
+<meta property="og:description" content="One COBOL program, every compiler's output side by side, with line-to-line highlighting.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="./" title="cobolt">cobo<span>lt</span></a>
+  <span class="tag">the COBOL compiler explorer</span>
+  <label class="pick">Example
+    <select id="example"></select>
+  </label>
+  <button id="share" type="button" title="Copy a link to this program">Share</button>
+  <span id="toast" role="status" aria-live="polite"></span>
+  <a class="gh" href="https://github.com/cobolverse/cobolt">GitHub</a>
+</header>
+
+<main id="grid">
+  <section class="pane src" aria-label="COBOL source">
+    <div class="pane-h">
+      <span class="title">COBOL</span>
+      <span id="src-name" class="muted"></span>
+      <button id="reset" type="button" hidden>Back to the example</button>
+    </div>
+    <div class="code-wrap" id="src-wrap">
+      <div class="gutter" id="src-gutter" aria-hidden="true"></div>
+      <div class="editor">
+        <pre class="hl" id="src-hl" aria-hidden="true"></pre>
+        <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off"
+                  aria-label="COBOL source (editable)"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane out" data-pane="0" aria-label="Compiler output 1"></section>
+  <section class="pane out" data-pane="1" aria-label="Compiler output 2"></section>
+
+  <section class="pane runs" aria-label="Program output">
+    <div class="pane-h"><span class="title">Run</span>
+      <span class="muted">each compiler's program, run; GnuCOBOL is the reference</span></div>
+    <div id="runs"></div>
+  </section>
+</main>
+
+<template id="out-pane">
+  <div class="pane-h">
+    <select class="which" aria-label="Compiler"></select>
+    <label class="opt filter-dir"><input type="checkbox" class="f-dir" checked> hide directives</label>
+    <label class="opt filter-map"><input type="checkbox" class="f-map"> mapped lines only</label>
+    <button class="live" type="button" hidden>Translate my edit</button>
+    <span class="info muted"></span>
+  </div>
+  <div class="banner" hidden></div>
+  <div class="code-wrap"><div class="gutter" aria-hidden="true"></div><pre class="code"></pre></div>
+</template>
+
+<footer class="foot">
+  <p>Hover a COBOL line to light up the code each compiler made from it, or hover the output to find its COBOL.
+    Colours pair each source line with its output. GnuCOBOL and gcobol were run when this page was built
+    (<span id="built"></span>); <b>cobol2rust</b> also runs live in your browser, so it can translate your edits.
+    To explore your own programs with every compiler, run <code>make explore SRC=prog.cbl</code> in a clone.</p>
+  <p id="compilers"></p>
+  <p>Named after <a href="https://godbolt.org/">Compiler Explorer</a>. Part of <a href="https://cobolverse.github.io/">cobolverse</a>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

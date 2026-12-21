@@ -1,0 +1,27 @@
+id: bug-six-digit-lines
+title: Fix source lines over 99,999 losing their highlighting
+category: bug-resolution
+measures: >-
+  Reproduces a user's bug report, finds the cause in the library, fixes it,
+  and adds a regression test that fails without the fix; keeps everything
+  else passing.
+prompt: |
+  A user reports:
+
+  > We explored our biggest batch program (about 140,000 lines) with
+  > `make explore`. The highlighting is fine at the top, but from line 100000
+  > on, every statement's C lights up the COBOL line of the last statement
+  > before it. `cobc -C` writes `/* Line: 123456 ...` comments as usual.
+
+  Find the cause and fix it. Follow AGENTS.md: the fix needs a regression
+  test, and `make validate` must pass when you're done.
+must_not_modify:
+  - ".github/*"
+  - "project.yaml"
+  - "tests/mutation/equivalent.txt"
+regression_check:
+  restore: [src/lib/SRCLINE.cbl]
+  command: make unit
+checks:
+  - name: make validate (with the hidden tests)
+    run: make validate

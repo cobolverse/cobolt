@@ -1,0 +1,10 @@
+	.text
+	.loc 1 5 3
+	movl $1, %eax
+	.loc 1 0 0
+	ret
+	.loc 1 7 1
+	nop
+	.cfi_endproc
+.LFE0:
+	.loc_mark_labels 1

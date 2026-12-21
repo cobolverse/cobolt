@@ -1,0 +1,97 @@
+diff --git a/specs/proposed/cpp-line/DESIGN.md b/specs/proposed/cpp-line/DESIGN.md
+new file mode 100644
+index 0000000..8fb06e6
+--- /dev/null
++++ b/specs/proposed/cpp-line/DESIGN.md
+@@ -0,0 +1,21 @@
++# Design: cpp-line
++
++## Components
++
++`copybooks` (a new 88-level on `SMAP-FORMAT`), `lib` (SRCLINE: one more
++classifier beside CLASSIFY-C and CLASSIFY-ASM, reusing SKIP-BLANKS,
++SCAN-NUMBER and TAKE-NUMBER), `app` (COBOLTMAP accepts the format).
++
++## Interfaces
++
++`SMAP-FORMAT` value `CPP`. No status changes.
++
++## Alternatives considered
++
++- **Reading `#line` in the `C` format:** cobc's C has none, and a format
++  per compiler output keeps each one's rules testable on its own.
++
++## Risks
++
++A `#` in column 1 of something that is not C (a comment in another
++language): the format is chosen by the caller, so only C is read this way.
+diff --git a/specs/proposed/cpp-line/IMPLEMENTATION.md b/specs/proposed/cpp-line/IMPLEMENTATION.md
+new file mode 100644
+index 0000000..a4914a3
+--- /dev/null
++++ b/specs/proposed/cpp-line/IMPLEMENTATION.md
+@@ -0,0 +1,3 @@
++# Implementation: cpp-line
++
++Not implemented yet.
+diff --git a/specs/proposed/cpp-line/SPEC.md b/specs/proposed/cpp-line/SPEC.md
+new file mode 100644
+index 0000000..327e061
+--- /dev/null
++++ b/specs/proposed/cpp-line/SPEC.md
+@@ -0,0 +1,41 @@
++---
++id: cpp-line
++title: A CPP format for C with #line directives
++status: approved
++owner: "@iladin"
++approved_by: "@iladin"
++interfaces: [SRCLINE, cobolt-map]
++---
++
++# C with `#line` directives
++
++## Problem
++
++Compilers that translate COBOL to C (ourobol, and others to come) can say
++where each piece of C came from the way C itself does: with `#line`
++directives, which also make gcc's errors and debuggers point at the COBOL.
++cobolt can't map their output yet.
++
++## Behaviour
++
++A third format, `CPP`, for SRCLINE (`SMAP-FMT-CPP`) and for cobolt-map
++(`build/cobolt-map CPP`, any case, like the others).
++
++After blanks, a `#`, then (after optional blanks):
++
++- `line`, a blank, blanks, and N: `#line 12` or `#line 12 "prog.cbl"`;
++- or N directly: `# 12 "prog.cbl" 2` (the line markers `gcc -E` writes).
++
++names line N (`SMAP-MARKER`), with N as in the other formats: 1 to 6 digits,
++not 0, ended by a blank or the end of the text. Every other line is plain;
++nothing ends the mapping (`CPP` has no `SMAP-END`).
++
++cobolt-map's usage message names the three formats.
++
++## Compatibility
++
++Adds a format; `C` and `ASM` are unchanged.
++
++## Non-goals
++
++The file name after N; `#line` inside comments or strings.
+diff --git a/specs/proposed/cpp-line/TEST-CASES.md b/specs/proposed/cpp-line/TEST-CASES.md
+new file mode 100644
+index 0000000..143bc20
+--- /dev/null
++++ b/specs/proposed/cpp-line/TEST-CASES.md
+@@ -0,0 +1,8 @@
++# Test cases: cpp-line
++
++| ID | Case | Expected | Test |
++|---|---|---|---|
++| TC-CPP-001 | `#line 12`, `#line 12 "prog.cbl"`, `  #  line 7` | MARKER 12, 12, 7 | |
++| TC-CPP-002 | `# 12 "prog.cbl" 2`, `#12` | MARKER 12, 12 | |
++| TC-CPP-003 | `#define X 1`, `#line`, `#line 0`, `#linex 12`, `#line 12x`, `x = 1; # 3`, C and ASM markers | PLAIN | |
++| TC-CPP-004 | cobolt-map CPP on C with `#line` and `#` markers | carried forward, never reset | |

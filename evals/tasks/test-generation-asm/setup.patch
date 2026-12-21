@@ -1,0 +1,171 @@
+diff --git a/tests/golden/asm_edges.args b/tests/golden/asm_edges.args
+deleted file mode 100644
+index 2801b1f..0000000
+--- a/tests/golden/asm_edges.args
++++ /dev/null
+@@ -1 +0,0 @@
+-ASM
+diff --git a/tests/golden/asm_edges.in b/tests/golden/asm_edges.in
+deleted file mode 100644
+index e888c09..0000000
+--- a/tests/golden/asm_edges.in
++++ /dev/null
+@@ -1,10 +0,0 @@
+-	.text
+-	.loc 1 5 3
+-	movl $1, %eax
+-	.loc 1 0 0
+-	ret
+-	.loc 1 7 1
+-	nop
+-	.cfi_endproc
+-.LFE0:
+-	.loc_mark_labels 1
+diff --git a/tests/golden/asm_edges.out b/tests/golden/asm_edges.out
+deleted file mode 100644
+index 5bcf771..0000000
+--- a/tests/golden/asm_edges.out
++++ /dev/null
+@@ -1,10 +0,0 @@
+-0
+-5
+-5
+-5
+-0
+-7
+-7
+-7
+-0
+-0
+diff --git a/tests/golden/asm_edges.rc b/tests/golden/asm_edges.rc
+deleted file mode 100644
+index 573541a..0000000
+--- a/tests/golden/asm_edges.rc
++++ /dev/null
+@@ -1 +0,0 @@
+-0
+diff --git a/tests/golden/cases.txt b/tests/golden/cases.txt
+index 6f8fdce..aba24bb 100644
+--- a/tests/golden/cases.txt
++++ b/tests/golden/cases.txt
+@@ -1,7 +1,6 @@
+ # Which spec test cases each golden test proves (make check-specs reads this).
+ c_cobc_hello: TC-MAP-001
+ asm_gcobol_hello: TC-MAP-002
+-asm_edges: TC-MAP-003
+ long_line: TC-MAP-004
+ bad_format: TC-MAP-005
+ no_format: TC-MAP-005
+diff --git a/tests/unit/SRCLINE.cut b/tests/unit/SRCLINE.cut
+index d7ffeab..f0abd0d 100644
+--- a/tests/unit/SRCLINE.cut
++++ b/tests/unit/SRCLINE.cut
+@@ -126,76 +126,6 @@
+            EXPECT SMAP-MARKER TO BE TRUE
+            EXPECT SMAP-LINE TO BE 999999
+ 
+-       TESTCASE "TC-SRC-006 line 0 and .cfi_endproc end a function"
+-           MOVE "ASM" TO SMAP-FORMAT
+-           MOVE "  .loc 1 0 0" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-END TO BE TRUE
+-           EXPECT SMAP-LINE TO BE 0
+-           MOVE "  .loc 1 000" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-END TO BE TRUE
+-           MOVE "  .cfi_endproc" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-END TO BE TRUE
+-           MOVE ".cfi_endproc # done" TO SMAP-TEXT
+-           MOVE LOW-VALUE TO SMAP-TEXT(13:1)
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-END TO BE TRUE
+-
+-       TESTCASE "TC-SRC-007 other assembly lines are plain"
+-           MOVE "ASM" TO SMAP-FORMAT
+-           MOVE "  movl $0, %eax" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           EXPECT SMAP-LINE TO BE 0
+-           MOVE "  .local ..pr_comp_res" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "  .loc_mark_labels 1" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "  .loc 1" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "  .loc x 12" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "  .loc 1x 12" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "  .loc 1 12x" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           EXPECT SMAP-LINE TO BE 0
+-           MOVE "  .loc 1 0x" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "  .loc 1 1234567" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           EXPECT SMAP-LINE TO BE 0
+-      *>   Seven or more digits are never a line, whatever they add up
+-      *>   to: not 0 (an END) when they start with zeros or overflow.
+-           MOVE "  .loc 1 0000001" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "  .loc 1 10000000" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "  .cfi_endprocx" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "  /* Line: 12 : ADD */" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE "}" TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-           MOVE SPACES TO SMAP-TEXT
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-
+        TESTCASE "TC-SRC-008 an unknown format is BAD-FORMAT"
+            MOVE "RUST" TO SMAP-FORMAT
+            MOVE "/* Line: 12 : ADD */" TO SMAP-TEXT
+@@ -248,31 +178,3 @@
+            PERFORM DISPATCH-FORMAT
+            EXPECT SMAP-PLAIN TO BE TRUE
+ 
+-       TESTCASE "TC-SRC-011 a number may end at column 512"
+-           MOVE "/* Line: 1234" TO SMAP-TEXT(500:13)
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-MARKER TO BE TRUE
+-           EXPECT SMAP-LINE TO BE 1234
+-           MOVE "ASM" TO SMAP-FORMAT
+-           MOVE SPACES TO SMAP-TEXT
+-           MOVE ".loc 1" TO SMAP-TEXT(500:6)
+-           MOVE "7" TO SMAP-TEXT(512:1)
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-MARKER TO BE TRUE
+-           EXPECT SMAP-LINE TO BE 7
+-           MOVE SPACES TO SMAP-TEXT
+-           MOVE ".loc" TO SMAP-TEXT(500:4)
+-           MOVE "1 0" TO SMAP-TEXT(510:3)
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-END TO BE TRUE
+-           MOVE SPACES TO SMAP-TEXT
+-           MOVE ".loc" TO SMAP-TEXT(500:4)
+-           MOVE "1" TO SMAP-TEXT(512:1)
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE
+-      *>   A number ending in column 511 still needs a blank after it.
+-           MOVE SPACES TO SMAP-TEXT
+-           MOVE ".loc 1" TO SMAP-TEXT(500:6)
+-           MOVE "7x" TO SMAP-TEXT(511:2)
+-           PERFORM DISPATCH-FORMAT
+-           EXPECT SMAP-PLAIN TO BE TRUE

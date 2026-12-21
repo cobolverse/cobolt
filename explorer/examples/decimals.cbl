@@ -1,0 +1,27 @@
+      * Fixed-point money: V99 fields, ROUNDED and edited pictures.
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. MONEY.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 PRICE    PIC S9(5)V99 VALUE 19.99.
+       01 QTY      PIC 9(3)     VALUE 7.
+       01 RATE     PIC V999     VALUE .085.
+       01 SUBTOTAL PIC S9(7)V99 VALUE 0.
+       01 TAX      PIC S9(7)V99 VALUE 0.
+       01 TOTAL    PIC S9(7)V99 VALUE 0.
+       01 SHOWN    PIC $$,$$$,$$9.99-.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           MULTIPLY PRICE BY QTY GIVING SUBTOTAL
+           COMPUTE TAX ROUNDED = SUBTOTAL * RATE
+           ADD SUBTOTAL TAX GIVING TOTAL
+           MOVE SUBTOTAL TO SHOWN
+           DISPLAY "SUBTOTAL " SHOWN
+           MOVE TAX TO SHOWN
+           DISPLAY "TAX      " SHOWN
+           MOVE TOTAL TO SHOWN
+           DISPLAY "TOTAL    " SHOWN
+           SUBTRACT 200 FROM TOTAL
+           MOVE TOTAL TO SHOWN
+           DISPLAY "LEFT     " SHOWN
+           STOP RUN.

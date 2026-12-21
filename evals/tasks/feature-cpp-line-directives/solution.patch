@@ -1,0 +1,304 @@
+diff --git a/specs/implemented/cobolt-map-cli/SPEC.md b/specs/implemented/cobolt-map-cli/SPEC.md
+index 6748ed7..e9b8c71 100644
+--- a/specs/implemented/cobolt-map-cli/SPEC.md
++++ b/specs/implemented/cobolt-map-cli/SPEC.md
+@@ -20,7 +20,8 @@ the COBOL line each of its lines comes from, without writing a parser.
+ build/cobolt-map FORMAT < generated-output > map
+ ```
+ 
+-`FORMAT` is `C` or `ASM` (any case; see `specs/implemented/source-line`).
++`FORMAT` is `C`, `ASM` or `CPP` (any case; see `specs/implemented/source-line`
++and `specs/implemented/cpp-line`).
+ It reads the output on stdin and writes exactly one line per line read: the
+ COBOL source line number it comes from, in decimal without leading zeros, or
+ `0` for none.
+diff --git a/specs/proposed/cpp-line/DESIGN.md b/specs/implemented/cpp-line/DESIGN.md
+similarity index 100%
+rename from specs/proposed/cpp-line/DESIGN.md
+rename to specs/implemented/cpp-line/DESIGN.md
+diff --git a/specs/implemented/cpp-line/IMPLEMENTATION.md b/specs/implemented/cpp-line/IMPLEMENTATION.md
+new file mode 100644
+index 0000000..0f03a5c
+--- /dev/null
++++ b/specs/implemented/cpp-line/IMPLEMENTATION.md
+@@ -0,0 +1,8 @@
++# Implementation: cpp-line
++
++- **Code:** `src/copy/SMAPREC.cpy` (`SMAP-FMT-CPP`), `src/lib/SRCLINE.cbl`
++  (CLASSIFY-CPP, SCAN-CPP), `src/app/COBOLTMAP.cbl` (accepts `CPP`).
++- **Tests:** TC-CPP-001..003 in `tests/unit/SRCLINE.cut`, TC-CPP-004 in
++  `tests/golden/cpp_lines`.
++- **Deviations from the spec:** none.
++- **Follow-ups:** none.
+diff --git a/specs/proposed/cpp-line/SPEC.md b/specs/implemented/cpp-line/SPEC.md
+similarity index 98%
+rename from specs/proposed/cpp-line/SPEC.md
+rename to specs/implemented/cpp-line/SPEC.md
+index 327e061..0137b1c 100644
+--- a/specs/proposed/cpp-line/SPEC.md
++++ b/specs/implemented/cpp-line/SPEC.md
+@@ -1,7 +1,7 @@
+ ---
+ id: cpp-line
+ title: A CPP format for C with #line directives
+-status: approved
++status: implemented
+ owner: "@iladin"
+ approved_by: "@iladin"
+ interfaces: [SRCLINE, cobolt-map]
+diff --git a/specs/implemented/cpp-line/TEST-CASES.md b/specs/implemented/cpp-line/TEST-CASES.md
+new file mode 100644
+index 0000000..f72cb8c
+--- /dev/null
++++ b/specs/implemented/cpp-line/TEST-CASES.md
+@@ -0,0 +1,8 @@
++# Test cases: cpp-line
++
++| ID | Case | Expected | Test |
++|---|---|---|---|
++| TC-CPP-001 | `#line 12`, `#line 12 "prog.cbl"`, `  #  line 7` | MARKER 12, 12, 7 | tests/unit/SRCLINE.cut |
++| TC-CPP-002 | `# 12 "prog.cbl" 2`, `#12` | MARKER 12, 12 | tests/unit/SRCLINE.cut |
++| TC-CPP-003 | `#define X 1`, `#line`, `#line 0`, `#linex 12`, `#line 12x`, `x = 1; # 3`, C and ASM markers | PLAIN | tests/unit/SRCLINE.cut |
++| TC-CPP-004 | cobolt-map CPP on C with `#line` and `#` markers | carried forward, never reset | tests/golden/cpp_lines |
+diff --git a/specs/implemented/source-line/SPEC.md b/specs/implemented/source-line/SPEC.md
+index cd8f878..6a5f771 100644
+--- a/specs/implemented/source-line/SPEC.md
++++ b/specs/implemented/source-line/SPEC.md
+@@ -47,7 +47,7 @@ Outputs, set on every call (nothing is left from an earlier call):
+ | `00` | `SMAP-MARKER` | names a source line: it and the lines after it belong there | N |
+ | `01` | `SMAP-PLAIN` | names none: it belongs where the last marker said | 0 |
+ | `02` | `SMAP-END` | ends a function: it belongs to the last marker, the lines after it to none | 0 |
+-| `90` | `SMAP-BAD-FORMAT` | `SMAP-FORMAT` is not `C` or `ASM` (exact, upper case) | 0 |
++| `90` | `SMAP-BAD-FORMAT` | `SMAP-FORMAT` is not `C`, `ASM` or `CPP` (exact, upper case) | 0 |
+ 
+ ## Compatibility
+ 
+diff --git a/specs/proposed/cpp-line/IMPLEMENTATION.md b/specs/proposed/cpp-line/IMPLEMENTATION.md
+deleted file mode 100644
+index a4914a3..0000000
+--- a/specs/proposed/cpp-line/IMPLEMENTATION.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Implementation: cpp-line
+-
+-Not implemented yet.
+diff --git a/specs/proposed/cpp-line/TEST-CASES.md b/specs/proposed/cpp-line/TEST-CASES.md
+deleted file mode 100644
+index 143bc20..0000000
+--- a/specs/proposed/cpp-line/TEST-CASES.md
++++ /dev/null
+@@ -1,8 +0,0 @@
+-# Test cases: cpp-line
+-
+-| ID | Case | Expected | Test |
+-|---|---|---|---|
+-| TC-CPP-001 | `#line 12`, `#line 12 "prog.cbl"`, `  #  line 7` | MARKER 12, 12, 7 | |
+-| TC-CPP-002 | `# 12 "prog.cbl" 2`, `#12` | MARKER 12, 12 | |
+-| TC-CPP-003 | `#define X 1`, `#line`, `#line 0`, `#linex 12`, `#line 12x`, `x = 1; # 3`, C and ASM markers | PLAIN | |
+-| TC-CPP-004 | cobolt-map CPP on C with `#line` and `#` markers | carried forward, never reset | |
+diff --git a/src/app/COBOLTMAP.cbl b/src/app/COBOLTMAP.cbl
+index 52158a6..d65357a 100644
+--- a/src/app/COBOLTMAP.cbl
++++ b/src/app/COBOLTMAP.cbl
+@@ -3,7 +3,8 @@
+       * COBOLTMAP -- the line map of a compiler's output.              *
+       * Component: app (project.yaml). Reads the output on stdin and   *
+       * writes one line for each line read: the COBOL source line it   *
+-      * comes from, or 0. FORMAT is C (cobc -C) or ASM (.loc lines):   *
++      * comes from, or 0. FORMAT is C (cobc -C), ASM (.loc lines) or   *
++      * CPP (#line directives):                                        *
+       *   build/cobolt-map C < prog.c > prog.c.map                     *
+       * Contract: specs/implemented/cobolt-map-cli/SPEC.md             *
+       *================================================================*
+@@ -32,10 +33,10 @@
+            IF WS-ARG(5:) NOT = SPACES
+                MOVE "?" TO SMAP-FORMAT
+            END-IF
+-           IF NOT SMAP-FMT-C AND NOT SMAP-FMT-ASM
+-               DISPLAY "cobolt-map: FORMAT must be C or ASM, not '"
++           IF NOT SMAP-FMT-C AND NOT SMAP-FMT-ASM AND NOT SMAP-FMT-CPP
++               DISPLAY "cobolt-map: FORMAT must be C, ASM or CPP, not '"
+                    FUNCTION TRIM(WS-ARG) "'" UPON SYSERR
+-               DISPLAY "usage: cobolt-map C|ASM < output > map"
++               DISPLAY "usage: cobolt-map C|ASM|CPP < output > map"
+                    UPON SYSERR
+                MOVE 2 TO RETURN-CODE
+            ELSE
+diff --git a/src/copy/SMAPREC.cpy b/src/copy/SMAPREC.cpy
+index cd7685b..9a8bcbc 100644
+--- a/src/copy/SMAPREC.cpy
++++ b/src/copy/SMAPREC.cpy
+@@ -13,6 +13,8 @@
+                88  SMAP-FMT-C              VALUE "C".
+       *        Assembly with debug line directives: .loc 1 12 5
+                88  SMAP-FMT-ASM            VALUE "ASM".
++      *        C with line directives: #line 12 "prog.cbl"
++               88  SMAP-FMT-CPP            VALUE "CPP".
+       *    One line of output, without its newline.
+            05  SMAP-TEXT               PIC X(512).
+       *    Out (SMAP-MARKER): the COBOL source line it names.
+diff --git a/src/lib/SRCLINE.cbl b/src/lib/SRCLINE.cbl
+index a2d9ee7..bf65e1f 100644
+--- a/src/lib/SRCLINE.cbl
++++ b/src/lib/SRCLINE.cbl
+@@ -35,6 +35,8 @@
+                    PERFORM CLASSIFY-C
+                WHEN SMAP-FMT-ASM
+                    PERFORM CLASSIFY-ASM
++               WHEN SMAP-FMT-CPP
++                   PERFORM CLASSIFY-CPP
+                WHEN OTHER
+                    SET SMAP-BAD-FORMAT TO TRUE
+            END-EVALUATE.
+@@ -82,6 +84,35 @@
+                    END-IF
+            END-EVALUATE.
+ 
++      * "#line N ..." or "# N ..." (gcc -E's line markers) names line
++      * N. Nothing ends a mapping in this format.
++       CLASSIFY-CPP.
++           PERFORM SKIP-BLANKS
++           IF WS-POS < 501
++               IF SMAP-TEXT(WS-POS:1) = "#"
++                   ADD 1 TO WS-POS
++                   PERFORM SKIP-BLANKS
++                   PERFORM SCAN-CPP
++               END-IF
++           END-IF.
++
++       SCAN-CPP.
++           EVALUATE TRUE
++               WHEN WS-POS > 508
++                   CONTINUE
++               WHEN SMAP-TEXT(WS-POS:4) = "line"
++                   ADD 4 TO WS-POS
++                   PERFORM CHECK-END-OF-WORD
++                   IF ENDS-WELL
++                       PERFORM SKIP-BLANKS
++                       PERFORM SCAN-NUMBER
++                       PERFORM TAKE-NUMBER
++                   END-IF
++               WHEN OTHER
++                   PERFORM SCAN-NUMBER
++                   PERFORM TAKE-NUMBER
++           END-EVALUATE.
++
+       * After ".loc": the file number, then the line number.
+        SCAN-LOC.
+            PERFORM SKIP-BLANKS
+diff --git a/tests/golden/cases.txt b/tests/golden/cases.txt
+index 6f8fdce..bf7b5bd 100644
+--- a/tests/golden/cases.txt
++++ b/tests/golden/cases.txt
+@@ -7,3 +7,4 @@ bad_format: TC-MAP-005
+ no_format: TC-MAP-005
+ empty: TC-MAP-006
+ no_newline: TC-MAP-007
++cpp_lines: TC-CPP-004
+diff --git a/tests/golden/cpp_lines.args b/tests/golden/cpp_lines.args
+new file mode 100644
+index 0000000..80a53cd
+--- /dev/null
++++ b/tests/golden/cpp_lines.args
+@@ -0,0 +1 @@
++cpp
+diff --git a/tests/golden/cpp_lines.in b/tests/golden/cpp_lines.in
+new file mode 100644
+index 0000000..cd42e6c
+--- /dev/null
++++ b/tests/golden/cpp_lines.in
+@@ -0,0 +1,8 @@
++# 1 "prog.cbl"
++int x;
++}
++#line 7 "prog.cbl"
++  y = 1;
++#define Z 3
++# 12 "prog.cbl" 2
++z();
+diff --git a/tests/golden/cpp_lines.out b/tests/golden/cpp_lines.out
+new file mode 100644
+index 0000000..6739153
+--- /dev/null
++++ b/tests/golden/cpp_lines.out
+@@ -0,0 +1,8 @@
++1
++1
++1
++7
++7
++7
++12
++12
+diff --git a/tests/golden/cpp_lines.rc b/tests/golden/cpp_lines.rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/golden/cpp_lines.rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/unit/SRCLINE.cut b/tests/unit/SRCLINE.cut
+index 8afef70..8ce6a01 100644
+--- a/tests/unit/SRCLINE.cut
++++ b/tests/unit/SRCLINE.cut
+@@ -273,3 +273,60 @@
+            MOVE "7x" TO SMAP-TEXT(511:2)
+            PERFORM DISPATCH-FORMAT
+            EXPECT SMAP-PLAIN TO BE TRUE
++
++       TESTCASE "TC-CPP-001 #line N names line N"
++           MOVE "CPP" TO SMAP-FORMAT
++           MOVE "#line 12" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-MARKER TO BE TRUE
++           EXPECT SMAP-LINE TO BE 12
++           MOVE "#line 12 ""prog.cbl""" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-MARKER TO BE TRUE
++           EXPECT SMAP-LINE TO BE 12
++           MOVE "  #  line 7" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-MARKER TO BE TRUE
++           EXPECT SMAP-LINE TO BE 7
++
++       TESTCASE "TC-CPP-002 gcc -E line markers"
++           MOVE "CPP" TO SMAP-FORMAT
++           MOVE "# 12 ""prog.cbl"" 2" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-MARKER TO BE TRUE
++           EXPECT SMAP-LINE TO BE 12
++           MOVE "#12" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-MARKER TO BE TRUE
++           EXPECT SMAP-LINE TO BE 12
++
++       TESTCASE "TC-CPP-003 other lines are plain"
++           MOVE "CPP" TO SMAP-FORMAT
++           MOVE "#define X 1" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-PLAIN TO BE TRUE
++           MOVE "#line" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-PLAIN TO BE TRUE
++           MOVE "#line 0" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-PLAIN TO BE TRUE
++           MOVE "#linex 12" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-PLAIN TO BE TRUE
++           MOVE "#line 12x" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-PLAIN TO BE TRUE
++           MOVE "x = 1; # 3" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-PLAIN TO BE TRUE
++           MOVE "/* Line: 12 : ADD */" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-PLAIN TO BE TRUE
++           MOVE "}" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-PLAIN TO BE TRUE
++           MOVE "  .loc 1 12" TO SMAP-TEXT
++           PERFORM DISPATCH-FORMAT
++           EXPECT SMAP-PLAIN TO BE TRUE
++           EXPECT SMAP-LINE TO BE 0

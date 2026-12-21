@@ -1,0 +1,278 @@
+      *> Unit tests for src/lib/SRCLINE.cbl (cutlass suite).
+      *> Each TESTCASE names the spec case it proves: TC-SRC-nnn in
+      *> specs/implemented/source-line/TEST-CASES.md. make check-specs
+      *> fails if a case has no test.
+       TESTSUITE "SRCLINE: compiler output line to COBOL source line"
+       PROGRAM "../../src/lib/SRCLINE.cbl"
+
+      *> Tabs are in the golden tests (real gcobol output) and the
+      *> property tests; here LOW-VALUE stands for every control
+      *> character, which counts as a blank like a tab does.
+       BEFORE-EACH
+           MOVE SPACES TO SMAP-REC
+           MOVE "C" TO SMAP-FORMAT
+
+       TESTCASE "TC-SRC-001 a cobc -C statement comment names its line"
+           MOVE "  /* Line: 12        : DISPLAY       : hello.cbl */"
+               TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 12
+
+       TESTCASE "TC-SRC-002 C markers: column 1, controls, 6 digits"
+           MOVE "/* Line: 8 : Entry     HELLO : hello.cbl */"
+               TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 8
+           MOVE SPACES TO SMAP-TEXT
+           MOVE LOW-VALUE TO SMAP-TEXT(1:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(3:1)
+           MOVE "/* Line: 999999" TO SMAP-TEXT(4:15)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 999999
+           MOVE "/* Line: 0000307 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "/* Line: 042 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 42
+           MOVE "/* Line: 1 : Entry */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 1
+
+       TESTCASE "TC-SRC-003 C lines that are not markers are plain"
+           MOVE "  cob_display (0, 1, 2, &c_1, &f_18);" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "  /* Line:12 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  /* Line: X : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  /* Line: 0 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "  /* Line: 1234567 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "  /* Line: 12: ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  x = 1; /* Line: 12 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  .loc 1 12 5" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE SPACES TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+
+       TESTCASE "TC-SRC-004 } in column 1 and Program exit end C code"
+           MOVE "}" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-END TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "  }" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "};" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  /* Program exit */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-END TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "/* Program exit */}" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-END TO BE TRUE
+           MOVE "  /* Program exit" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "}" TO SMAP-TEXT
+           MOVE "x" TO SMAP-TEXT(512:1)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+
+       TESTCASE "TC-SRC-005 an assembly .loc names its line"
+           MOVE "ASM" TO SMAP-FORMAT
+           MOVE " .loc 1 12 5" TO SMAP-TEXT
+           MOVE LOW-VALUE TO SMAP-TEXT(1:1)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 12
+           MOVE ".loc 3 7" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 7
+           MOVE ".loc 2 7 is_stmt 0" TO SMAP-TEXT
+           MOVE LOW-VALUE TO SMAP-TEXT(5:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(7:1)
+           MOVE LOW-VALUE TO SMAP-TEXT(9:1)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 7
+           MOVE "  .loc 1 999999 1" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 999999
+
+       TESTCASE "TC-SRC-006 line 0 and .cfi_endproc end a function"
+           MOVE "ASM" TO SMAP-FORMAT
+           MOVE "  .loc 1 0 0" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-END TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "  .loc 1 000" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-END TO BE TRUE
+           MOVE "  .cfi_endproc" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-END TO BE TRUE
+           MOVE ".cfi_endproc # done" TO SMAP-TEXT
+           MOVE LOW-VALUE TO SMAP-TEXT(13:1)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-END TO BE TRUE
+
+       TESTCASE "TC-SRC-007 other assembly lines are plain"
+           MOVE "ASM" TO SMAP-FORMAT
+           MOVE "  movl $0, %eax" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "  .local ..pr_comp_res" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  .loc_mark_labels 1" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  .loc 1" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  .loc x 12" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  .loc 1x 12" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  .loc 1 12x" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "  .loc 1 0x" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  .loc 1 1234567" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+      *>   Seven or more digits are never a line, whatever they add up
+      *>   to: not 0 (an END) when they start with zeros or overflow.
+           MOVE "  .loc 1 0000001" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  .loc 1 10000000" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  .cfi_endprocx" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "  /* Line: 12 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "}" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE SPACES TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+
+       TESTCASE "TC-SRC-008 an unknown format is BAD-FORMAT"
+           MOVE "RUST" TO SMAP-FORMAT
+           MOVE "/* Line: 12 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-BAD-FORMAT TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "c" TO SMAP-FORMAT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-BAD-FORMAT TO BE TRUE
+
+       TESTCASE "TC-SRC-009 no output survives from the previous call"
+           MOVE "/* Line: 12 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-LINE TO BE 12
+           MOVE "x = 1;" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           EXPECT SMAP-LINE TO BE 0
+           MOVE "/* Line: 12 : ADD */" TO SMAP-TEXT
+           PERFORM DISPATCH-FORMAT
+           MOVE "NONE" TO SMAP-FORMAT
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-LINE TO BE 0
+
+       TESTCASE "TC-SRC-010 a marker must start by column 500"
+           MOVE "/* Line: 5 :" TO SMAP-TEXT(500:12)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 5
+           MOVE SPACES TO SMAP-TEXT
+           MOVE "/* Line: 5 :" TO SMAP-TEXT(501:12)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE "ASM" TO SMAP-FORMAT
+           MOVE SPACES TO SMAP-TEXT
+           MOVE ".loc 1 5 1" TO SMAP-TEXT(500:10)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 5
+           MOVE SPACES TO SMAP-TEXT
+           MOVE ".loc 1 5 1" TO SMAP-TEXT(501:10)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+           MOVE SPACES TO SMAP-TEXT
+           MOVE ".cfi_endproc" TO SMAP-TEXT(500:12)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-END TO BE TRUE
+           MOVE SPACES TO SMAP-TEXT
+           MOVE ".cfi_endproc" TO SMAP-TEXT(501:12)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+
+       TESTCASE "TC-SRC-011 a number may end at column 512"
+           MOVE "/* Line: 1234" TO SMAP-TEXT(500:13)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 1234
+           MOVE "ASM" TO SMAP-FORMAT
+           MOVE SPACES TO SMAP-TEXT
+           MOVE ".loc 1" TO SMAP-TEXT(500:6)
+           MOVE "7" TO SMAP-TEXT(512:1)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-MARKER TO BE TRUE
+           EXPECT SMAP-LINE TO BE 7
+           MOVE SPACES TO SMAP-TEXT
+           MOVE ".loc" TO SMAP-TEXT(500:4)
+           MOVE "1 0" TO SMAP-TEXT(510:3)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-END TO BE TRUE
+           MOVE SPACES TO SMAP-TEXT
+           MOVE ".loc" TO SMAP-TEXT(500:4)
+           MOVE "1" TO SMAP-TEXT(512:1)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE
+      *>   A number ending in column 511 still needs a blank after it.
+           MOVE SPACES TO SMAP-TEXT
+           MOVE ".loc 1" TO SMAP-TEXT(500:6)
+           MOVE "7x" TO SMAP-TEXT(511:2)
+           PERFORM DISPATCH-FORMAT
+           EXPECT SMAP-PLAIN TO BE TRUE

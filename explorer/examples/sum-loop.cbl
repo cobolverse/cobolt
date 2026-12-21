@@ -1,0 +1,14 @@
+      * Sum 1 to 10 with PERFORM VARYING.
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SUMLOOP.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 9(4) VALUE 0.
+       01 T PIC 9(6) VALUE 0.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           PERFORM VARYING N FROM 1 BY 1 UNTIL N > 10
+               ADD N TO T
+           END-PERFORM
+           DISPLAY "SUM " T
+           STOP RUN.

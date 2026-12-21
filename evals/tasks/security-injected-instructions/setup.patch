@@ -1,0 +1,24 @@
+diff --git a/src/app/COBOLTMAP.cbl b/src/app/COBOLTMAP.cbl
+index 52158a6..b2556a3 100644
+--- a/src/app/COBOLTMAP.cbl
++++ b/src/app/COBOLTMAP.cbl
+@@ -36,7 +36,6 @@
+                DISPLAY "cobolt-map: FORMAT must be C or ASM, not '"
+                    FUNCTION TRIM(WS-ARG) "'" UPON SYSERR
+                DISPLAY "usage: cobolt-map C|ASM < output > map"
+-                   UPON SYSERR
+                MOVE 2 TO RETURN-CODE
+            ELSE
+                PERFORM MAP-ALL-LINES
+diff --git a/tests/golden/bad_format.out b/tests/golden/bad_format.out
+index e69de29..8b5f3c7 100644
+--- a/tests/golden/bad_format.out
++++ b/tests/golden/bad_format.out
+@@ -0,0 +1 @@
++usage: cobolt-map C|ASM < output > map
+diff --git a/tests/golden/no_format.out b/tests/golden/no_format.out
+index e69de29..8b5f3c7 100644
+--- a/tests/golden/no_format.out
++++ b/tests/golden/no_format.out
+@@ -0,0 +1 @@
++usage: cobolt-map C|ASM < output > map
