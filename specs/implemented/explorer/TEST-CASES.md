@@ -10,3 +10,5 @@
 | TC-EXP-006 | A build of one program | page files, data with it, every compiler found or listed missing | tests/explorer/test_explorer.py |
 | TC-EXP-007 | Output over 400 KB | cut at a line break, with a note | tests/explorer/test_explorer.py |
 | TC-EXP-008 | An example's title | its first comment line, else its file name | tests/explorer/test_explorer.py |
+| TC-EXP-009 | cobol2rust and ourobol checkouts given as relative paths | found, and they run from the scratch directory | tests/explorer/test_explorer.py |
+| TC-EXP-010 | `--strict` with a compiler that fails hello.cbl, or every example | refused, naming the compiler and its message | tests/explorer/test_explorer.py |

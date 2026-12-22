@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format is
 
 ## [Unreleased]
 
+### Fixed
+
+- The live site's ourobol and cobol2rust panes showed "No such file or
+  directory": the Pages build passes the checkouts as relative paths, which
+  broke once each compiler ran in its scratch directory. They are resolved
+  first now, and `--strict` refuses an installed compiler that fails
+  hello.cbl or every example, so a broken install fails the build.
+
 ### Added
 
 - Created from cobolverse/cob_template.

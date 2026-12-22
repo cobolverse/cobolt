@@ -1,0 +1,111 @@
+{
+  "schema": "agent-run/1",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5",
+    "role": "developer"
+  },
+  "task": {
+    "summary": "Fix the live site ourobol and cobol2rust panes"
+  },
+  "started_from": "8b59dbfa5d75772c196a911b746845f9f0ef3817",
+  "head_at_report": "8b59dbfa5d75772c196a911b746845f9f0ef3817",
+  "files_modified": [
+    "CHANGELOG.md",
+    "explorer/build.py",
+    "specs/implemented/explorer/SPEC.md",
+    "specs/implemented/explorer/TEST-CASES.md",
+    "tests/explorer/test_explorer.py"
+  ],
+  "commands": [],
+  "commands_source": "none",
+  "checks": {
+    "validate": {
+      "steps": [
+        {
+          "step": "format-check",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "lint",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "check-architecture",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-specs",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-standard",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-tools",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "build",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "test",
+          "ok": true,
+          "seconds": 3
+        }
+      ],
+      "ok": true
+    },
+    "tests": {
+      "suites": [
+        {
+          "suite": "unit",
+          "passed": 11,
+          "failed": 0,
+          "seconds": 0
+        },
+        {
+          "suite": "property",
+          "passed": 1,
+          "failed": 0,
+          "seconds": 0
+        },
+        {
+          "suite": "golden",
+          "passed": 8,
+          "failed": 0,
+          "seconds": 1
+        },
+        {
+          "suite": "explorer",
+          "passed": 10,
+          "failed": 0,
+          "seconds": 2
+        }
+      ]
+    },
+    "mutation": {
+      "score": 1.0,
+      "min_score": 0.95,
+      "counts": {
+        "killed": 121,
+        "survived": 0,
+        "stillborn": 5,
+        "equivalent": 3
+      }
+    }
+  },
+  "permissions": [],
+  "approvals": [],
+  "limitations": [],
+  "written_at": "2026-12-22T01:27:37Z"
+}

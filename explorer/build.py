@@ -10,7 +10,7 @@ write it all to <out>/data/explorer.json for the page in site/.
 
   explorer/build.py                          all examples -> build/site
   explorer/build.py --source my.cbl          your program instead
-  explorer/build.py --strict                 fail if a compiler is missing
+  explorer/build.py --strict                 fail if a compiler is missing or broken
                                              or GnuCOBOL rejects an example
                                              (CI and the Pages build)
 
@@ -182,7 +182,9 @@ class Cobol2Rust(Compiler):
     note = "cobol2rust.py: COBOL to Rust; runs live in your browser too"
 
     def __init__(self, checkout: Path | None):
-        self.py = checkout / "cobol2rust.py" if checkout else None
+        # Absolute: generate() runs in a scratch directory, not here.
+        self.py = Path(checkout).resolve() / "cobol2rust.py" if checkout \
+            else None
 
     def version(self):
         if not (self.py and self.py.exists()):
@@ -215,8 +217,9 @@ class Ourobol(Compiler):
     note = "the COBOL compiler written in COBOL: integers only, for now"
 
     def __init__(self, checkout: Path | None):
-        self.root = checkout
-        self.exe = checkout / "build/ouro" if checkout else None
+        # Absolute: generate() runs in a scratch directory, not here.
+        self.root = Path(checkout).resolve() if checkout else None
+        self.exe = self.root / "build/ouro" if checkout else None
 
     def version(self):
         if not (self.exe and self.exe.exists()):
@@ -279,6 +282,31 @@ def build_example(src: Path, compilers: list[Compiler]) -> dict:
     return ex
 
 
+SMOKE = "hello"   # the example every compiler must get right
+
+
+def strict_failures(examples: list[dict],
+                    compilers: list[Compiler]) -> list[str]:
+    """What --strict refuses to publish: a compiler that is installed but
+    fails the smoke example, or fails every example (a broken install, not a
+    missing feature)."""
+    bad = []
+    for c in compilers:
+        runs = [ex["runs"].get(c.id, {}) for ex in examples]
+        smoke = [ex for ex in examples if ex["name"] == SMOKE]
+        why = ""
+        if smoke and not smoke[0]["runs"].get(c.id, {}).get("ok"):
+            why = f"fails {SMOKE}.cbl"
+        elif runs and not any(r.get("ok") for r in runs):
+            why = "fails every example"
+        if why:
+            ex = smoke[0] if smoke else examples[0]
+            out = ex["outputs"].get(c.id, {})
+            msg = out.get("messages") or ex["runs"].get(c.id, {}).get("error")
+            bad.append(f"{c.id} {why}: {(msg or '').strip()[:300]}")
+    return bad
+
+
 def default_dep(env: str, name: str) -> Path | None:
     if os.environ.get(env):
         return Path(os.environ[env])
@@ -332,6 +360,13 @@ def main() -> int:
         ref = ex["outputs"].get("gnucobol")
         if args.strict and not (ref and ref["ok"]):
             print(f"explorer: GnuCOBOL rejects {src}:\n{ref and ref['messages']}")
+            return 1
+
+    if args.strict:
+        bad = strict_failures(examples, compilers)
+        for b in bad:
+            print(f"explorer: {b}")
+        if bad:
             return 1
 
     out = Path(args.out)
