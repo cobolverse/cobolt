@@ -148,5 +148,54 @@ class ExplorerTest(unittest.TestCase):
                                      "add.cbl"), "add.cbl")
 
 
+    def test_relative_checkout_paths(self):
+        """TC-EXP-009 a checkout given as a relative path still runs from the scratch directory"""
+        import os
+        with tempfile.TemporaryDirectory() as d:
+            dep = Path(d) / "deps/c2r"
+            dep.mkdir(parents=True)
+            (dep / "cobol2rust.py").write_text(
+                '__version__ = "9.9"\n'
+                "import sys\n"
+                "open(sys.argv[sys.argv.index('-o') + 1], 'w')"
+                ".write('fn main() {}\\n')\n")
+            ouro = Path(d) / "deps/ouro"
+            (ouro / "build").mkdir(parents=True)
+            exe = ouro / "build/ouro"
+            exe.write_text("#!/bin/sh\necho 'int main(void){return 0;}'"
+                           " > ouro-out.c\n")
+            exe.chmod(0o755)
+            here = os.getcwd()
+            os.chdir(d)
+            try:
+                c2r = eb.Cobol2Rust(Path("deps/c2r"))
+                ob = eb.Ourobol(Path("deps/ouro"))
+            finally:
+                os.chdir(here)
+            self.assertTrue(c2r.available() and ob.available())
+            ex = eb.build_example(self.hello, [c2r, ob])
+            self.assertTrue(ex["outputs"]["cobol2rust"]["ok"],
+                            ex["outputs"]["cobol2rust"]["messages"])
+            self.assertIn("fn main", ex["outputs"]["cobol2rust"]["text"])
+            self.assertTrue(ex["outputs"]["ourobol"]["ok"],
+                            ex["outputs"]["ourobol"]["messages"])
+
+    def test_strict_refuses_a_broken_compiler(self):
+        """TC-EXP-010 --strict refuses a compiler that fails the smoke example or every example"""
+        good, broken = Fake("good"), Fake("broken", compiles=False)
+        ex = eb.build_example(self.hello, [self.gnucobol, good, broken])
+        bad = eb.strict_failures([ex], [self.gnucobol, good, broken])
+        self.assertEqual(len(bad), 1, bad)
+        self.assertTrue(bad[0].startswith("broken fails hello.cbl"), bad)
+        self.assertIn("no thanks", bad[0])
+        other = Path(tempfile.mkdtemp()) / "other.cbl"
+        other.write_text(self.hello.read_text())
+        ex2 = eb.build_example(other, [self.gnucobol, good, broken])
+        bad = eb.strict_failures([ex2], [self.gnucobol, good, broken])
+        self.assertEqual([b.split(":")[0] for b in bad],
+                         ["broken fails every example"])
+        self.assertEqual(eb.strict_failures([ex], [self.gnucobol, good]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

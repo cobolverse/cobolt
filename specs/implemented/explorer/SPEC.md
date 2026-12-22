@@ -34,7 +34,9 @@ checkout):
 It writes the page (`site/`) and `data/explorer.json` to `build/site` (or
 `--out`), plus `py/cobol2rust.py` when cobol2rust was found. Generated text
 over 400 KB is cut at a line break, with a note. `--strict` (the Pages build)
-fails when a compiler is missing or GnuCOBOL rejects an example.
+fails when a compiler is missing, when GnuCOBOL rejects an example, and
+when an installed compiler fails hello.cbl or every example (a broken
+install, which must not be published as error messages).
 
 **The page** shows the COBOL (editable) and two output panes, each set to any
 compiler. Each mapped COBOL line has a colour, and the output lines made from
