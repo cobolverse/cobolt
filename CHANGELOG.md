@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-28
+
 ### Fixed
 
 - The live site's ourobol and cobol2rust panes showed "No such file or
