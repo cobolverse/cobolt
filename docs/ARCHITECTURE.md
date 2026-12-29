@@ -50,7 +50,7 @@ no state; COBOLTMAP carries "the last marker" from line to line.
 The explorer sits outside the COBOL components:
 
 ```text
-explorer/examples/*.cbl --> explorer/build.py --> cobc -C, gcobol -S, cobol2rust, ourobol
+explorer/examples/*.cbl --> explorer/build.py --> cobc -C, gcobol -S, cobol2rust, ourobol, cobasm
                                  |                     (generated text, runs)
                                  +--> build/cobolt-map (line maps)
                                  +--> build/site/data/explorer.json --> site/app.js (the page)

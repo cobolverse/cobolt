@@ -7,6 +7,7 @@
 # Pinned compilers (bump the SHAs to pick up new versions):
 #   cobol2rust  cobolverse/cobol2rust  (also runs live on the page)
 #   ourobol     cobolverse/ourobol     (bootstrapped here with gcobol 16)
+#   cobasm      cobolverse/cobasm      (one Python file; needs as and ld)
 name: Pages
 
 on:
@@ -25,6 +26,7 @@ concurrency:
 env:
   COBOL2RUST_SHA: be2598114c3afd05198ee59b0c7dd0b00a35faac  # main 2026-12-20
   OUROBOL_SHA: fe6370a263e115aeaf0c03265cba86f54cfc7021     # main 2026-12-20
+  COBASM_SHA: 5575d879d9de3ef287c79263164e76335c2aabd6      # main 2026-12-29
 
 jobs:
   build:
@@ -46,6 +48,12 @@ jobs:
           ref: ${{ env.OUROBOL_SHA }}
           path: deps/ourobol
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cobolverse/cobasm
+          ref: ${{ env.COBASM_SHA }}
+          path: deps/cobasm
+          persist-credentials: false
       - name: Toolchain (GnuCOBOL 3.2, gcobol 16, rustc)
         run: |
           sudo apt-get update -qq
@@ -56,7 +64,8 @@ jobs:
         run: |
           make build
           python3 explorer/build.py --strict \
-            --cobol2rust deps/cobol2rust --ourobol deps/ourobol
+            --cobol2rust deps/cobol2rust --ourobol deps/ourobol \
+            --cobasm deps/cobasm
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: build/site

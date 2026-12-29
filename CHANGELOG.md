@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format is
 
 ## [Unreleased]
 
+### Added
+
+- cobasm in the explorer: its x86-64 assembly, coloured by COBOL line, and its
+  program's run. `--cobasm DIR`, `$COBASM`, and a pinned commit for the page.
+
 ## [0.1.0] - 2026-12-28
 
 ### Fixed

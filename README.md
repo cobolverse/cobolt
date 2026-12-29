@@ -19,6 +19,7 @@ does.
 | [gcobol](https://gcc.gnu.org/onlinedocs/gcobol/) 16 (GCC) | `gcobol -S -g -O0`: x86-64 assembly, directives hidden | yes (`.loc`) | no, run when the page is built |
 | [cobol2rust](https://github.com/cobolverse/cobol2rust) | the Rust it writes | not yet | **yes**: edit the COBOL and it re-translates (Pyodide) |
 | [ourobol](https://github.com/cobolverse/ourobol) | the C from the COBOL compiler written in COBOL | not yet | no |
+| [cobasm](https://github.com/cobolverse/cobasm) | x86-64 assembly without a C library (`-S -g`) | yes | no |
 
 Each compiler's program is also built and run, and its output compared with
 GnuCOBOL's. The first build already found two cobol2rust gaps (a literal
@@ -28,7 +29,7 @@ ourobol's edited-picture limit: see the decimals and strings examples.
 ### Your own programs, every compiler
 
 ```sh
-make setup && scripts/get-compilers.sh   # cobol2rust and ourobol, at the pinned commits
+make setup && scripts/get-compilers.sh   # cobol2rust, ourobol and cobasm, pinned
 make explore SRC=prog.cbl
 python3 -m http.server -d build/explore 8000   # open http://localhost:8000
 ```

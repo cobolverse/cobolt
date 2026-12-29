@@ -12,6 +12,8 @@
   with a decimal point (`VALUE .085`) and `INSPECT ... TALLYING` with more
   than one `ALL` (decimals.cbl, strings.cbl); ourobol refuses edited
   pictures (`$$,$$$,$$9.99-`, `-9(7).99`), as its roadmap says.
+- **Compilers added since:** cobasm (2026-12-29), whose `-S -g` output has the
+  same `.loc` lines as gcobol's, so it is mapped as `ASM`.
 - **Deviations from the spec:** none.
 - **Follow-ups:** a browser test in CI; ferrobol and cobolc; markers in
   cobol2rust and ourobol output so their panes can be coloured too.

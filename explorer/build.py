@@ -19,6 +19,7 @@ Compilers (each optional unless --strict):
   gcobol-16       GCC's COBOL front end: gcobol -S -g (assembly), run
   cobol2rust      --cobol2rust DIR (a checkout): Rust, rustc -O (run)
   ourobol         --ourobol DIR (a checkout with build/ouro built): C, cc
+  cobasm          --cobasm DIR (a checkout): x86-64 assembly, as, ld
 scripts/get-compilers.sh puts both, at the commits the Pages build uses,
 in deps/, where this script finds them.
 
@@ -246,6 +247,37 @@ class Ourobol(Compiler):
         return run_binary(work / "prog-ouro", work)
 
 
+class Cobasm(Compiler):
+    id, name, lang, map_format = "cobasm", "cobasm", "asm", "ASM"
+    note = "cobasm.py -S -g: x86-64 assembly without a C library"
+
+    def __init__(self, checkout: Path | None):
+        # Absolute: generate() runs in a scratch directory, not here.
+        self.py = Path(checkout).resolve() / "cobasm.py" if checkout else None
+
+    def version(self):
+        if not (self.py and self.py.exists()):
+            return ""
+        rev = version(["git", "-C", str(self.py.parent), "rev-parse",
+                       "--short", "HEAD"])
+        return version([sys.executable, str(self.py), "--version"]) + \
+            (f" ({rev})" if rev else "")
+
+    def generate(self, src, work):
+        rc, _, err = sh([sys.executable, str(self.py), "-S", "-g", "-o",
+                         "cobasm.s", str(src)], work)
+        if rc != 0:
+            return False, "", err.strip()
+        return True, (work / "cobasm.s").read_text(errors="replace"), ""
+
+    def run(self, src, work):
+        rc, _, err = sh([sys.executable, str(self.py), "-o", "prog-cobasm",
+                         str(src)], work)
+        if rc != 0:
+            return {"ok": False, "error": err.strip() or f"cobasm: exit {rc}"}
+        return run_binary(work / "prog-cobasm", work)
+
+
 def title_of(text: str, name: str) -> str:
     """The example's first comment line, or its file name."""
     for ln in text.splitlines():
@@ -329,6 +361,9 @@ def main() -> int:
     ap.add_argument("--ourobol", type=Path, default=default_dep(
         "OUROBOL", "ourobol"), help="an ourobol checkout with build/ouro "
         "(default: $OUROBOL, or deps/ourobol)")
+    ap.add_argument("--cobasm", type=Path, default=default_dep(
+        "COBASM", "cobasm"), help="a cobasm checkout "
+        "(default: $COBASM, or deps/cobasm)")
     ap.add_argument("--strict", action="store_true")
     args = ap.parse_args()
 
@@ -336,7 +371,7 @@ def main() -> int:
         raise SystemExit("explorer: build/cobolt-map is missing; run "
                          "`make build` first")
     all_c = [GnuCOBOL(), GCOBOL(), Cobol2Rust(args.cobol2rust),
-             Ourobol(args.ourobol)]
+             Ourobol(args.ourobol), Cobasm(args.cobasm)]
     compilers = [c for c in all_c if c.available()]
     missing = [c.id for c in all_c if c not in compilers]
     for c in compilers:
