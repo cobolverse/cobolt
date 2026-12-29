@@ -126,7 +126,8 @@ class ExplorerTest(unittest.TestCase):
             ids = [c["id"] for c in data["compilers"]]
             self.assertIn("gnucobol", ids)
             self.assertEqual(sorted(ids + data["missing"]),
-                             ["cobol2rust", "gcobol", "gnucobol", "ourobol"])
+                             ["cobasm", "cobol2rust", "gcobol", "gnucobol",
+                              "ourobol"])
             self.assertEqual(data["examples"][0]["runs"]["gnucobol"]["stdout"],
                              "HELLO, COBOL\n")
 

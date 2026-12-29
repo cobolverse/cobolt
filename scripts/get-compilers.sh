@@ -21,5 +21,6 @@ fetch() { # name sha
 mkdir -p deps
 fetch cobol2rust "$(pin COBOL2RUST_SHA)"
 fetch ourobol "$(pin OUROBOL_SHA)"
+fetch cobasm "$(pin COBASM_SHA)"
 make -C deps/ourobol -s ${BOOT:+BOOT=$BOOT}
 echo "get-compilers: done. make site builds the explorer with them."
